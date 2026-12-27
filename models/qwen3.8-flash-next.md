@@ -6,6 +6,12 @@ and the rest in RAM. The December results use GSQ-RCO IQ3_S weights and a host w
 
 If you have [32 GB of RAM](#32-gb-of-ram), see the IQ3_XXS and EXL3 results below.
 
+Downloads: [GSQ-RCO GGUF](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF) (IQ3_S and
+IQ3_XXS), [EXL3 2.50 bpw](https://huggingface.co/r0b0tlab/Qwen3.8-Flash-Next-EXL3-2.50bpw),
+[MTP head for llama.cpp](https://huggingface.co/drluoto/Qwen3.8-Flash-Next-MTP-GGUF).
+Engines: [Strata](https://github.com/Niko1221/Strata), [Strata-rdna3](https://github.com/nicejunjie/Strata-rdna3),
+[rocm_exl3](https://github.com/CarouselAether/rocm_exl3).
+
 ## Strata at 257k tokens
 
 The four upstream runs generated 512 tokens each, one request per server start.
@@ -108,10 +114,10 @@ Only 13 MiB of VRAM was free, which leaves no room for anything else on the card
 needed a patched `libhsa` and these settings:
 
 ```bash
-EXL3_BC_ATTN=0
-MALLOC_MMAP_THRESHOLD_=1048576
-MALLOC_TRIM_THRESHOLD_=131072
-MALLOC_ARENA_MAX=2
+export EXL3_BC_ATTN=0
+export MALLOC_MMAP_THRESHOLD_=1048576
+export MALLOC_TRIM_THRESHOLD_=131072
+export MALLOC_ARENA_MAX=2
 # engine: -cs 32768 -cq 8,8 -mcs 288 -mct 6 -chunk_size 1024 -rcs 0.125
 ```
 
@@ -127,12 +133,13 @@ With the three `MALLOC_` settings it grew by 98 MiB at the same speed. This was 
 short test, one run per variant, and it does not rule out a slow leak.
 [Data](../benchmarks/flash-next/exl3-pi32k-stability-2026-10-02/ram-growth-summary.json).
 
-## Does 64 GB of RAM hold 256k with an image?
+## How much context fits with an image and 64 GB of RAM?
 
-Yes, with little to spare. On 3 November an older Strata build finished one request
-with an image under a 57 GiB container limit:
+We tested up to 244,484 input tokens with an image. On 3 November an older Strata
+build finished that request under a 57 GiB container limit, with little memory to
+spare:
 
-| Prompt | Output | PP | TG | Process memory GiB | Lowest free RAM GiB | Data |
+| Prompt | Output | PP | TG | Peak anonymous + shared memory GiB | Lowest free RAM GiB | Data |
 |---:|---:|---:|---:|---:|---:|---|
 | 244,484 | 512 | 944.2 | 57.7 | 53.35 | 5.19 | [json](../benchmarks/flash-next/strata-common-64gb-2026-11-08/physical-64gb.json) |
 

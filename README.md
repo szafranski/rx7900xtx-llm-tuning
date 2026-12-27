@@ -32,13 +32,21 @@ the time to the first token.
 
 [Ornith 1.5 35B-A3B](models/ornith-1.5-35b-a3b.md) was tested up to 32k tokens.
 
-This is not a ranking. The rows use different weights, prompts, engines and
-answer lengths, and most of them are single runs. The 27B row is from September,
-on an older CPU with 32 GB of RAM. Its prompt took 23 minutes to process.
+## Read this before you compare numbers
 
-Strata-rdna3 returned its first reasoning token after 82 s and visible text after
-167 s, because it processed the prompt twice.
-[Details](models/qwen3.8-flash-next.md).
+- This is not a ranking. The rows use different weights, prompts, engines and answer
+  lengths. Most are single runs, so treat a difference of a few percent as noise.
+- A completed run means the server returned tokens. It says nothing about answer
+  quality unless the page mentions a check.
+- Many 512-token generations ignored the end-of-text token. The tail can repeat,
+  and repeated text makes speculative decoding look faster. Muse continued a table of
+  hex constants, which is unusually easy to draft.
+- Strata-rdna3 processed the prompt twice. The first reasoning token came after 82 s
+  and visible text after 167 s. [Details](models/qwen3.8-flash-next.md).
+- The 27B row is from September, on an older CPU with 32 GB of RAM. Its prompt took
+  23 minutes to process.
+- The table is a selection, not every run. The rules are in
+  [benchmarks/README.md](benchmarks/README.md).
 
 ## Findings and error messages
 
@@ -79,16 +87,6 @@ Strata-rdna3 returned its first reasoning token after 82 s and visible text afte
 | OS | Bazzite (Fedora based), Mesa RADV for Vulkan |
 
 The August and September build is pinned in [docs/setup.md](docs/setup.md).
-
-## Read this before you compare numbers
-
-- Most rows are single runs. Treat a difference of a few percent as noise.
-- A completed run means the server returned tokens. It says nothing about answer
-  quality unless the page mentions a check.
-- Many 512-token generations ignored the end-of-text token. The tail can repeat,
-  and repeated text makes speculative decoding look faster.
-- The table is a selection, not every run. The rules are in
-  [benchmarks/README.md](benchmarks/README.md).
 
 ## Layout
 

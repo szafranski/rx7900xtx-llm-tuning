@@ -3,6 +3,10 @@
 Tested from 6 to 13 December 2026 on Strata HIP with the DFlash2 drafter. Two
 weight formats: GSQ-RCO IQ3_S and the larger SQv2-20.
 
+Downloads: [IQ3_S](https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF),
+[SQv2-20 and the vision file](https://huggingface.co/strata-engine/Inkling-2-Mini-Strata),
+[DFlash2 drafter](https://huggingface.co/strata-engine/Inkling-2-Mini-DFlash2).
+
 | Weights | Context, KV | Draft | Prompt | Output | PP | TG | TTFT s | Run |
 |---|---|---|---:|---:|---:|---:|---:|---|
 | IQ3_S | 65,536, fp16 | DFlash2 | 34,078 | 125 | 1518.6 | 54.3 | 22.67 | `aeced464fbb2#iq3s` |

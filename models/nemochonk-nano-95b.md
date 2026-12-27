@@ -1,9 +1,11 @@
 # NemoChonk Nano 95B-A7B on an RX 7900 XTX
 
 Tested from 20 to 22 December 2026 with the Ultra pack on
-[Strata](https://github.com/Niko1221/Strata) HIP. The model does not fit in VRAM.
-The engine keeps 22 to 36% of the experts on the card and the rest in RAM. At
-256k it reached the 50 GiB container memory limit we had set. The host has 64 GB.
+[Strata](https://github.com/Niko1221/Strata) HIP. The Ultra and Vision files are in
+[strata-engine/NemoChonk-Nano-95B-A7B-Preview-Strata](https://huggingface.co/strata-engine/NemoChonk-Nano-95B-A7B-Preview-Strata).
+
+The model does not fit in VRAM. The engine keeps 22 to 36% of the experts on the
+card and the rest in RAM. At 256k it reached the 50 GiB container memory limit we had set. The host has 64 GB.
 We did not look for the minimum.
 
 | Setup | Prompt | Output | PP | TG | TTFT s | Run |

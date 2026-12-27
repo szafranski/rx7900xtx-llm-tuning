@@ -4,6 +4,10 @@ Tested from 20 to 22 December 2026 with unsloth's UD-Q4_K_XL weights and the
 DFlash2 Q4_K_M drafter on llama.cpp ROCm. Model and drafter fit in VRAM with a
 262,144-token context and q8_0 KV cache.
 
+The weights, the drafter and the projector are in
+[unsloth/Muse-Glimmer-1.5-30B-GGUF](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF).
+For images use llama.cpp [b13584](https://github.com/ggml-org/llama.cpp/releases/tag/b13584) or newer.
+
 ## Command
 
 ```bash
@@ -19,8 +23,7 @@ llama-server \
   --chat-template-kwargs '{"reasoning_effort":"low"}'
 ```
 
-For images add `--mmproj <projector> --mmproj-offload --image-max-tokens 1024`
-and use b13584 or newer.
+For images add `--mmproj <projector> --mmproj-offload --image-max-tokens 1024`.
 
 ## Long prompts
 

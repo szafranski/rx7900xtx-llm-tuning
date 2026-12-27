@@ -42,7 +42,8 @@ With IQ3_S weights, a 1280x800 image and 241,000 tokens the gap was larger:
 | ROCm | 1059.6 | 31.7 | 227.54 | 21902 | `0f7ffde1bcb0` |
 
 At 32,768 tokens ROCm processed the prompt 10% faster (2389 against 2166 tok/s)
-and Vulkan generated 66% faster (94 against 57 tok/s), medians of two.
+and Vulkan generated 66% faster (94 against 57 tok/s), medians of two
+without MTP. With MTP, generation was 129 tok/s on Vulkan and 83 on ROCm.
 
 ## Ubatch 1024 at 128k
 

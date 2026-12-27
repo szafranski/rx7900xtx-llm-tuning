@@ -202,7 +202,7 @@ def chart_overview(theme):
          f'<text x="24" y="60" font-size="13" fill="{c["muted"]}">Tokens per second, higher is better. '
          f'Prompts of {round(min(sizes) / 1000)}k to {round(max(sizes) / 1000)}k tokens.</text>']
     for x, width, col, name, color in ((250, 240, 2, "Writing the answer", c["tg"]),
-                                       (560, 240, 3, "Reading the prompt", c["pp"])):
+                                       (560, 240, 3, "Reading the prompt, first pass", c["pp"])):
         s.append(f'<text x="{x}" y="{top - 14}" font-size="14" font-weight="600" fill="{c["ink"]}">{name}</text>')
         peak = max(d[col] for d in data)
         for i, d in enumerate(data):

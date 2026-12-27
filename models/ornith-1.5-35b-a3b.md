@@ -3,6 +3,10 @@
 Tested on 6 December 2026 with `Ornith-1.5-35B-A3B-AD-Q4_K-IQ4_XS-Shisa-12K-MTP-Q4_0.gguf`,
 fully in VRAM. The longest prompt was 32,768 tokens.
 
+[AtomicChat](https://huggingface.co/AtomicChat/Ornith-1.5-35B-A3B-GGUF) publishes the
+AD-Q4_K-IQ4_XS weights without this MTP head. Our file had a separate Q4_0 head
+added, and we did not record its source.
+
 | Engine | Draft | Prompt | PP | TG | TTFT s | Peak VRAM MiB | Run |
 |---|---|---:|---:|---:|---:|---:|---|
 | llama.cpp Vulkan, MTP fork | off | 32,768 | 1807.4 | 117.3 | 18.13 | 19930 | `c15104acea1a` |

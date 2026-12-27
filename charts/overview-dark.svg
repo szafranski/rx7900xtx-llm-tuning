@@ -21,7 +21,7 @@
 <path d="M250 447.0h34.8q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-34.8z" fill="#338ced"/>
 <text x="296.8" y="462.0" font-size="14" font-weight="600" fill="#efefef">18</text>
 <line x1="250" y1="112" x2="250" y2="480" stroke="#474747"/>
-<text x="560" y="98" font-size="14" font-weight="600" fill="#efefef">Reading the prompt</text>
+<text x="560" y="98" font-size="14" font-weight="600" fill="#efefef">Reading the prompt, first pass</text>
 <path d="M560 125.0h67.1q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-67.1z" fill="#e76624"/>
 <text x="639.1" y="140.0" font-size="14" font-weight="600" fill="#efefef">1,272</text>
 <path d="M560 171.0h236.0q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-236.0z" fill="#e76624"/>
