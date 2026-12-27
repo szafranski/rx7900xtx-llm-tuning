@@ -29,7 +29,7 @@ def check_links():
     count = 0
     for page in ROOT.rglob("*.md"):
         text = re.sub(r"^```.*?^```", "", page.read_text(), flags=re.S | re.M)
-        for link in re.findall(r"\]\(([^)\s]+)\)", text):
+        for link in re.findall(r"\]\(([^)\s]+)\)", text) + re.findall(r'src(?:set)?="([^"]+)"', text):
             if re.match(r"[a-z]+:", link):
                 continue
             count += 1

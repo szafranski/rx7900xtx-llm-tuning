@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the repository's charts as SVG from the files in data/.
+"""Generate the repository's charts as SVG from data/ and benchmarks/runs.csv.
 
 Standard library only, so the charts can be regenerated and audited without
 installing anything. Every bar carries its printed value, so the charts do not
@@ -7,7 +7,7 @@ depend on colour to be readable. Output is deterministic: running this twice on
 unchanged data produces byte-identical files, which is what scripts/check.sh
 verifies.
 """
-import json, pathlib, sys
+import csv, json, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -161,8 +161,73 @@ def chart_soak_power():
         fmt="{:.2f}")
 
 
+THEMES = {  # GitHub shows one or the other through <picture> in README.md
+    "light": dict(bg="#ffffff", ink="#191919", muted="#666666", base="#c2c2c2", tg="#257de0", pp="#f47230"),
+    "dark": dict(bg="#191919", ink="#efefef", muted="#9c9c9c", base="#474747", tg="#338ced", pp="#e76624"),
+}
+OVERVIEW = [  # run id in benchmarks/runs.csv, model, engine; None is the 27B record in data/
+    ("e834d86a1175", "Qwen4-35B-A3B", "llama.cpp Vulkan, MTP"),
+    ("d2b14a18c1a8", "Qwen4-35B-A3B", "Avalon ROCm, no draft"),
+    ("4ee0faa06cda#B2-256k", "Qwen3.8 Flash-Next", "Strata-rdna3, MTP"),
+    ("c9fc5f06cd11", "Qwen3.8 Flash-Next", "Strata HIP, MTP"),
+    ("3637bed41580#245k", "Muse Glimmer 1.5 30B", "llama.cpp ROCm, DFlash2"),
+    ("2d033b811dd6#241k-image-gpu", "NemoChonk Nano 95B-A7B", "Strata HIP, with an image"),
+    ("04077602a7fd", "Inkling 2 Mini", "Strata HIP, DFlash2"),
+    (None, "Qwen3.8-27B", "llama.cpp Vulkan fork, MTP"),
+]
+
+
+def chart_overview(theme):
+    with (ROOT / "benchmarks/runs.csv").open(newline="") as file:
+        runs = {r["id"].split("-", 1)[1]: r for r in csv.DictReader(file)}
+    t27 = max((r for r in rows("gsq-2026-09-full-context.jsonl") if r["phase"] == "full_context"),
+              key=lambda r: r["prompt_tokens"])["response"]["timings"]
+    data, sizes = [], []
+    for run, model, engine in OVERVIEW:
+        r = runs[run] if run else dict(tg_tps=t27["predicted_per_second"], pp_tps=t27["prompt_per_second"],
+                                       prompt_tokens=t27["prompt_n"])
+        data.append((model, engine, float(r["tg_tps"]), float(r["pp_tps"])))
+        sizes.append(int(r["prompt_tokens"]))
+    c = THEMES[theme]
+    w, top, row, bar = 880, 112, 46, 20
+    h = top + row * len(data) + 48
+    title = "One RX 7900 XTX with about 250,000 tokens of input"
+    desc = "Generation and prompt speed in tokens per second. " + "; ".join(
+        f"{m}, {e}: {tg:.0f} and {pp:,.0f}" for m, e, tg, pp in data)
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+         f'role="img" aria-labelledby="t d" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">',
+         f'<title id="t">{esc(title)}</title><desc id="d">{esc(desc)}</desc>',
+         f'<rect width="{w}" height="{h}" rx="8" fill="{c["bg"]}"/>',
+         f'<text x="24" y="38" font-size="21" font-weight="700" fill="{c["ink"]}">{esc(title)}</text>',
+         f'<text x="24" y="60" font-size="13" fill="{c["muted"]}">Tokens per second, higher is better. '
+         f'Prompts of {round(min(sizes) / 1000)}k to {round(max(sizes) / 1000)}k tokens.</text>']
+    for x, width, col, name, color in ((250, 240, 2, "Writing the answer", c["tg"]),
+                                       (560, 240, 3, "Reading the prompt", c["pp"])):
+        s.append(f'<text x="{x}" y="{top - 14}" font-size="14" font-weight="600" fill="{c["ink"]}">{name}</text>')
+        peak = max(d[col] for d in data)
+        for i, d in enumerate(data):
+            y, n = top + row * i + (row - bar) / 2, width * d[col] / peak
+            k = min(4, n / 2)
+            s.append(f'<path d="M{x} {y:.1f}h{n - k:.1f}q{k:.1f} 0 {k:.1f} {k:.1f}v{bar - 2 * k:.1f}'
+                     f'q0 {k:.1f} {-k:.1f} {k:.1f}h{k - n:.1f}z" fill="{color}"/>')
+            s.append(f'<text x="{x + n + 8:.1f}" y="{y + 15:.1f}" font-size="14" font-weight="600" '
+                     f'fill="{c["ink"]}">{d[col]:,.0f}</text>')
+        s.append(f'<line x1="{x}" y1="{top}" x2="{x}" y2="{top + row * len(data)}" stroke="{c["base"]}"/>')
+    for i, (model, engine, *_) in enumerate(data):
+        y = top + row * i + row / 2
+        s.append(f'<text x="24" y="{y - 2:.1f}" font-size="14" font-weight="600" fill="{c["ink"]}">{esc(model)}</text>')
+        s.append(f'<text x="24" y="{y + 15:.1f}" font-size="12" fill="{c["muted"]}">{esc(engine)}</text>')
+    s.append(f'<text x="24" y="{h - 18}" font-size="12" fill="{c["muted"]}">Not a ranking: weights, prompts and '
+             f'answer lengths differ, and most rows are single runs.</text>')
+    s.append("</svg>")
+    name = f"overview-{theme}.svg"
+    (OUT / name).write_text("\n".join(s) + "\n", encoding="utf-8")
+    return name
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for f in (chart_speculation(), chart_speculation_soak(),
-              chart_output_stability(), chart_soak_power()):
+              chart_output_stability(), chart_soak_power(),
+              chart_overview("light"), chart_overview("dark")):
         print("wrote charts/" + f)

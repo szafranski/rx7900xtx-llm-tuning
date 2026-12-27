@@ -8,6 +8,11 @@ The full table is [benchmarks/runs.csv](benchmarks/runs.csv): one row per
 measurement, with build, context, KV type, speeds, memory and server arguments.
 GitHub can search inside it.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/overview-dark.svg">
+  <img src="charts/overview-light.svg" width="880" alt="Generation and prompt speed of eight setups at about 250,000 input tokens. The table below has the same numbers.">
+</picture>
+
 ## What runs at long context
 
 One representative row per setup, with the prompt processed from scratch.
@@ -18,8 +23,8 @@ the time to the first token.
 |---|---|---:|---:|---:|---:|---:|---|
 | Qwen4-35B-A3B | GSQ-RCO IQ3_S, llama.cpp Vulkan, MTP | 240,015 | 1272 | 112 | 189 s | 21.8 GiB | [page](models/qwen4-35b-a3b.md) |
 | Qwen4-35B-A3B | GSQ-RCO IQ3_S, Avalon ROCm, no draft | 240,014 | 4294 | 100 | 56 s | 20.8 GiB | [page](models/qwen4-35b-a3b.md#avalon) |
-| Qwen3.8 Flash-Next | GSQ-RCO IQ3_S, Strata HIP, MTP | 256,688 | 2025 | 70 | 127 s | 21.7 GiB | [page](models/qwen3.8-flash-next.md) |
 | Qwen3.8 Flash-Next | GSQ-RCO IQ3_S, Strata-rdna3, MTP | 256,688 | 3137 | 85 | 82 s | 23.5 GiB | [page](models/qwen3.8-flash-next.md) |
+| Qwen3.8 Flash-Next | GSQ-RCO IQ3_S, Strata HIP, MTP | 256,688 | 2025 | 70 | 127 s | 21.7 GiB | [page](models/qwen3.8-flash-next.md) |
 | Muse Glimmer 1.5 30B | UD-Q4_K_XL, llama.cpp ROCm, DFlash2 | 245,000 | 583 | 76 | 421 s | 20.6 GiB | [page](models/muse-glimmer-1.5-30b.md) |
 | Inkling 2 Mini | GSQ-RCO IQ3_S, Strata HIP, DFlash2 | 226,978 | 757 | 25 | 300 s | 20.8 GiB | [page](models/inkling-2-mini.md) |
 | NemoChonk Nano 95B-A7B | Ultra, Strata HIP, image encoder on GPU | 241,212 | 602 | 44 | 403 s | 22.6 GiB | [page](models/nemochonk-nano-95b.md) |
@@ -91,7 +96,8 @@ The August and September build is pinned in [docs/setup.md](docs/setup.md).
 models/              one page per model: settings, results, failures
 benchmarks/          runs.csv, its column guide and the export script
 docs/                the Qwen3.8-27B study, start with docs/qwen3.8-27b.md
-data/ prompts/ scripts/ charts/    raw data and tools for that study
+data/ prompts/ scripts/             raw data and tools for that study
+charts/              charts and the script that draws them
 ```
 
 `scripts/check.sh` validates the data, the links and the numbers quoted in
