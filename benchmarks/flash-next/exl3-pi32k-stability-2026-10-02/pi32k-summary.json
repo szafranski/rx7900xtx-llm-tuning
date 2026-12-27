@@ -1,0 +1,99 @@
+{
+ "profile": {
+  "EXL3_BC_ATTN": 0,
+  "rcs_gib": 0.125,
+  "MALLOC_MMAP_THRESHOLD_": 1048576,
+  "MALLOC_TRIM_THRESHOLD_": 131072,
+  "MALLOC_ARENA_MAX": 2,
+  "cache_tokens": 32768,
+  "chunk_tokens": 1024,
+  "moe_threads": 6,
+  "memory_limit_gib": 27,
+  "MemorySwap": "Memory",
+  "kv_quantization": "8,8",
+  "mcs": 288
+ },
+ "normal_turns_pass": 36,
+ "expected_http_400": 4,
+ "harness_pass": 40,
+ "conversations_per_mode": 2,
+ "modes": {
+  "medium": {
+   "max_prompt_tokens": 28009,
+   "over_window_prompt_tokens": [
+    41468,
+    41511
+   ],
+   "min_mem_available_gib": 3.779,
+   "cgroup_peak_gib": 26.182,
+   "max_memory_current_gib": 26.095,
+   "peak_vram_gib": 23.971596,
+   "min_free_vram_gib": 0.012779,
+   "min_free_vram_mib": 13.1,
+   "heap_growth_mib": 132.8,
+   "pp_median_tps": 442.15,
+   "pp_n": 10,
+   "tg_median_tps": 23.9,
+   "tg_n": 30,
+   "conversation_seconds": [
+    151.3,
+    143.6
+   ]
+  },
+  "off": {
+   "max_prompt_tokens": 28462,
+   "over_window_prompt_tokens": [
+    41866,
+    41927
+   ],
+   "min_mem_available_gib": 3.856,
+   "cgroup_peak_gib": 26.123,
+   "max_memory_current_gib": 25.991,
+   "peak_vram_gib": 23.971474,
+   "min_free_vram_gib": 0.012901,
+   "min_free_vram_mib": 13.2,
+   "heap_growth_mib": 123.8,
+   "pp_median_tps": 465.32,
+   "pp_n": 10,
+   "tg_median_tps": 23.83,
+   "tg_n": 22,
+   "conversation_seconds": [
+    116.1,
+    106.4
+   ]
+  }
+ },
+ "rate_selection": {
+  "pp": "uncached prompt tokens > 500",
+  "tg": "new tokens >= 20"
+ },
+ "rate_definition": {
+  "pp": "(prompt_tokens - cached_tokens) / time_prefill",
+  "tg": "new_tokens / time_generate"
+ },
+ "both_runs": {
+  "max_events_delta": 0,
+  "oom_events_delta": 0,
+  "oom_kill_events_delta": 0,
+  "container_exit": 0,
+  "natural_exit": 0,
+  "gpu_reset": false,
+  "new_coredump": false,
+  "vram_after_teardown_gib": 0.672
+ },
+ "vram_sampling_seconds": 2,
+ "vram_includes_desktop": true,
+ "checks": [
+  "real read/tool-result/final",
+  "history answers",
+  "thinking medium/off",
+  "prefix cache",
+  "new conversation with a different prefix",
+  "expected over-window HTTP 400"
+ ],
+ "limits": [
+  "not all 32768 tokens filled",
+  "no multi-hour soak",
+  "65k profile not validated"
+ ]
+}

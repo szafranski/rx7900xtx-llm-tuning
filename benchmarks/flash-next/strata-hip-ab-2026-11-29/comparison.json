@@ -1,0 +1,73 @@
+{
+ "runs_per_image": 1,
+ "context_limit_tokens": 262144,
+ "fixture_prompt_limit_tokens": 244736,
+ "matched_request": {
+  "prompt_tokens": 237242,
+  "cached_tokens": 0,
+  "output_tokens": 512,
+  "facts_expected": 3
+ },
+ "continuation": {
+  "prompt_tokens": 238041,
+  "cached_tokens": 0,
+  "output_tokens": 38,
+  "request_bodies_identical": false
+ },
+ "runs": [
+  {
+   "image": "ghcr.io/niko1221/strata@sha256:8037674e568c45aa2d3d3d62b2c15634b4accc5a2e80ce67df4ae7e535f99cc3",
+   "strata": "0.2.18",
+   "qwen_engine": "0.1.64",
+   "prefill_toks": 1926.2,
+   "prefill_ms": 123163.4,
+   "generation_toks": 68.5,
+   "generation_ms": 7475.3,
+   "drafted_tokens": 360,
+   "accepted_draft_tokens": 331,
+   "facts_correct": 3,
+   "short_image_json_fenced": true,
+   "continuation_tool_call_pass": true,
+   "continuation_prefill_toks": 1972.4,
+   "continuation_generation_toks": 56.0,
+   "peak_anon_plus_shmem_gib": 53.353,
+   "peak_cgroup_gib": 55.167,
+   "min_host_available_gib": 3.627,
+   "peak_vram_gib": 22.349,
+   "cgroup_events": {
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0
+   },
+   "host_oom_delta": 0,
+   "container_exit_code": 0
+  },
+  {
+   "image": "ghcr.io/niko1221/strata@sha256:1ac7136d88761c1c0ff9dc1234649a9460a086d459bb6ad6ed768266ce967eec",
+   "strata": "0.2.22",
+   "qwen_engine": "0.1.69",
+   "prefill_toks": 2063.4,
+   "prefill_ms": 114975.7,
+   "generation_toks": 64.8,
+   "generation_ms": 7902.4,
+   "drafted_tokens": 352,
+   "accepted_draft_tokens": 311,
+   "facts_correct": 3,
+   "short_image_json_fenced": false,
+   "continuation_tool_call_pass": true,
+   "continuation_prefill_toks": 2072.5,
+   "continuation_generation_toks": 43.8,
+   "peak_anon_plus_shmem_gib": 53.383,
+   "peak_cgroup_gib": 54.337,
+   "min_host_available_gib": 4.071,
+   "peak_vram_gib": 22.32,
+   "cgroup_events": {
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0
+   },
+   "host_oom_delta": 0,
+   "container_exit_code": 0
+  }
+ ]
+}

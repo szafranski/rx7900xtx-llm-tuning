@@ -1,0 +1,10 @@
+{
+ "prompt_tokens": 244484,
+ "output_tokens": 512,
+ "prefill_tok_s": 944.2,
+ "generation_tok_s": 57.7,
+ "max_anon_shmem_gib": 53.35,
+ "min_memavailable_gib": 5.19,
+ "zram_used_gib": 0.37,
+ "cgroup_max_events": 27584
+}

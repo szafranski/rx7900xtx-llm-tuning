@@ -23,7 +23,7 @@ the gap between them. Everything below is written to that limit. Numbers come
 from `data/concurrency-20260905.jsonl` (13 requests, server-reported `timings`)
 and `data/concurrency-20260905-monitor.jsonl` (1446 samples at 1 Hz).
 
-The server ran the configuration in the main README plus `--ctx-size 147456`,
+The server ran the configuration in [the 27B notes](qwen3.8-27b.md) plus `--ctx-size 147456`,
 `--parallel N`, `--kv-unified`, `--cache-prompt`, `--cache-reuse 256`,
 `--metrics`, `--no-context-shift` and `--timeout 900`.
 

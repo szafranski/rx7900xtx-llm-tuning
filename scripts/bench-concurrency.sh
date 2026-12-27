@@ -4,7 +4,7 @@
 # $2 = liczba slotow, z jaka serwer zostal wystartowany (tylko do etykiet)
 #
 # UWAGA: serwer NIE jest startowany przez ten skrypt. Mierzony byl dzialajacy
-# serwer produkcyjny, ta sama linia co w README plus:
+# serwer produkcyjny, ta sama linia co w docs/qwen3.8-27b.md plus:
 #   --ctx-size 147456 --parallel N --kv-unified
 #   --cache-prompt --cache-reuse 256 --metrics --no-context-shift --timeout 900
 # Liczba slotow zmieniana recznie i restart. Log potwierdza:

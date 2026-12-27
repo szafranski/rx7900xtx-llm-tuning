@@ -1,8 +1,10 @@
 # Hardware, software and build
 
-Every number in this repository came from this one machine. Version pins matter
-here more than usual: the KV cache types and one of the speculation modes are
-not available in upstream `llama.cpp`.
+This page describes the machine and build behind the August and September 2026
+Qwen3.8-27B results. The host changed later, see the
+[main README](../README.md#hardware). Version pins matter here more than usual:
+the KV cache types and one of the speculation modes are not available in upstream
+`llama.cpp`.
 
 ## Machine
 

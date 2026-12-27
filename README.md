@@ -1,144 +1,112 @@
-# Tuning Qwen3.8-27B on a Radeon RX 7900 XTX
+# Local LLMs on a Radeon RX 7900 XTX
 
-A measurement log from tuning a single 24 GB RDNA3 card for local LLM
-inference: power cap, undervolt, clock limit, speculative decoding, KV cache
-types, context length. Raw per-request data, the scripts that produced it, and
-an English write-up of what each number does and does not support.
+What runs on one 24 GB RDNA3 card with 64 GB of system RAM, how fast, with which
+flags, and what failed. Everything was measured on one desktop with
+`llama.cpp` (Vulkan and ROCm), Strata, Avalon and EXL3.
 
-Hardware and build pins are in [docs/setup.md](docs/setup.md). Everything here
-comes from one machine.
+The full table is [benchmarks/runs.csv](benchmarks/runs.csv): one row per
+measurement, with build, context, KV type, speeds, memory and server arguments.
+GitHub can search inside it.
 
-## What is worth reading here
+## What runs at long context
+
+One representative row per setup, with the prompt processed from scratch.
+PP is prompt processing and TG is generation, both in tokens per second. TTFT is
+the time to the first token.
+
+| Model | Weights and engine | Prompt tokens | PP | TG | TTFT | Peak VRAM | Details |
+|---|---|---:|---:|---:|---:|---:|---|
+| Qwen4-35B-A3B | GSQ-RCO IQ3_S, llama.cpp Vulkan, MTP | 240,015 | 1272 | 112 | 189 s | 21.8 GiB | [page](models/qwen4-35b-a3b.md) |
+| Qwen4-35B-A3B | GSQ-RCO IQ3_S, Avalon ROCm, no draft | 240,014 | 4294 | 100 | 56 s | 20.8 GiB | [page](models/qwen4-35b-a3b.md#avalon) |
+| Qwen3.8 Flash-Next | GSQ-RCO IQ3_S, Strata HIP, MTP | 256,688 | 2025 | 70 | 127 s | 21.7 GiB | [page](models/qwen3.8-flash-next.md) |
+| Qwen3.8 Flash-Next | GSQ-RCO IQ3_S, Strata-rdna3, MTP | 256,688 | 3137 | 85 | 82 s | 23.5 GiB | [page](models/qwen3.8-flash-next.md) |
+| Muse Glimmer 1.5 30B | UD-Q4_K_XL, llama.cpp ROCm, DFlash2 | 245,000 | 583 | 76 | 421 s | 20.6 GiB | [page](models/muse-glimmer-1.5-30b.md) |
+| Inkling 2 Mini | GSQ-RCO IQ3_S, Strata HIP, DFlash2 | 226,978 | 757 | 25 | 300 s | 20.8 GiB | [page](models/inkling-2-mini.md) |
+| NemoChonk Nano 95B-A7B | Ultra, Strata HIP, image encoder on GPU | 241,212 | 602 | 44 | 403 s | 22.6 GiB | [page](models/nemochonk-nano-95b.md) |
+| Qwen3.8-27B | GSQ-RCO IQ3_S, llama.cpp Vulkan fork, MTP | 253,887 | 183 | 18 | not recorded | 21.7 GiB | [notes](docs/2026-09-gsq-iq3s-vs-q4.md#actual-long-input-on-gsq) |
+
+[Ornith 1.5 35B-A3B](models/ornith-1.5-35b-a3b.md) was tested up to 32k tokens.
+
+This is not a ranking. The rows use different weights, prompts, engines and
+answer lengths, and most of them are single runs. The 27B row is from September,
+on an older CPU with 32 GB of RAM. Its prompt took 23 minutes to process.
+
+Strata-rdna3 returned its first reasoning token after 82 s and visible text after
+167 s, because it processed the prompt twice.
+[Details](models/qwen3.8-flash-next.md).
+
+## Findings and error messages
+
+- **`unknown projector type: muse-glimmer-1.5`.** llama.cpp b13028 rejects the
+  Muse projector. [b13584 loads it](models/muse-glimmer-1.5-30b.md#images).
+- **`image_token_count 1 placeholders vs 207 image tokens`.** NemoChonk image
+  requests failed on Strata 0.2.35 with Control 0.1.85 and
+  [worked with Control 0.1.87 and NemoChonk 0.1.88](models/nemochonk-nano-95b.md#images).
+- **MTP on Avalon dropped generation to 12.7 tok/s.** The draft cache type
+  `-ctkd q4_0` moved an operation to the CPU.
+  [`-ctkd q8_0` fixed it](models/qwen4-35b-a3b.md#avalon).
+- **Vulkan generated faster than ROCm for Qwen4** in llama.cpp b13028: 1.55 to 1.95
+  times as fast at 32k and 128k with IQ4_XS, and 2.26 times at 241k with IQ3_S and
+  an image. [Same-build comparison](models/qwen4-35b-a3b.md#vulkan-or-rocm).
+- **A smaller MTP draft ubatch saved 1.8 GiB of VRAM** at 256k context.
+  [Numbers](models/qwen4-35b-a3b.md#mtp-settings-at-256k).
+- **MTP made Ornith slower on a Vulkan fork and faster on ROCm.**
+  [Numbers](models/ornith-1.5-35b-a3b.md).
+- **Qwen4 put Chinese characters into Polish answers.** A small negative logit
+  bias [removed them in our sample](models/qwen4-35b-a3b.md#chinese-characters-in-other-languages).
+- **Flash-Next runs with 32 GB of RAM** in llama.cpp and EXL3.
+  [Settings, speeds and a crash workaround](models/qwen3.8-flash-next.md#32-gb-of-ram).
+- **An undervolt can change answers without a crash.**
+  [How we check for it](docs/output-stability.md).
+- **`GGML_VK_DISABLE_MMVQ=0` disables MMVQ.** The variable is
+  [read by presence, not by value](docs/rejected-settings.md#ggml_vk_disable_mmvq-responds-to-presence-not-value).
+- **KV cache quantization, reasoning budgets and long-context counting errors** on
+  Qwen3.8-27B are in [context and quality](docs/context-and-quality.md).
+
+## Hardware
 
 | | |
 |---|---|
-| [September: GSQ IQ3_S vs Q4, including actual 254K input](docs/2026-09-gsq-iq3s-vs-q4.md) | About 4.77 GiB less VRAM, no general speedup. One cold 254K-input request completed with medium reasoning and MTP at 21.70 GiB total VRAM. Separate build and methodology from the August measurements below. |
-| [A gate that detects a bad undervolt by what the model *says*](docs/output-stability.md) | The usual check is "it didn't crash and tok/s held". Ours failed silently at -150 mV, so that check would have passed it. |
-| [2.00x from speculative decoding on a dense model](docs/speculative-decoding.md) | And why a published null result on a mixture-of-experts model of similar size is also correct. |
-| [`ngram-map-k` is invisible to single-shot benchmarks](docs/speculative-decoding.md#the-n-gram-component-only-pays-off-across-turns) | Neutral on one request, -21% wall time across a ten-turn session. |
-| [A 128K window is not equally usable for every task](docs/context-and-quality.md#the-window-is-not-usable-to-the-same-degree-for-every-task) | Same facts, more filler: at 120K key retrieval held at 14/16 while counting scattered entries reached 0/16, by undercounting in every one of these reasoning-off runs. Asked to list those entries instead, the model names the complete set two thirds of the time and still miscounts them, so this is mostly bad arithmetic over what it can see. A needle pass measures the part that survives. |
-| [Turning reasoning on erased every one of those errors, and there are two ways to make it cheaper](docs/context-and-quality.md#reasoning-on-the-errors-above-do-not-appear-at-all) | 64/64 against 19/64 on the same 120K material, at 17.3x the median latency and ~2500 reasoning tokens per counting answer. Effort `low` and a reasoning budget of 512 both hold the score for a third to a fifth of the tokens, and they are [not the same kind of lever](docs/context-and-quality.md#two-levers-one-soft-and-one-hard): the effort level is an instruction in the prompt that the model declined in 6 of 32 counting queries and that invalidates the whole prompt cache, while the budget is a hard cap the server closes itself. |
-| [Neither KV cache type is deterministic, and one is markedly less so](docs/context-and-quality.md#neither-cache-type-is-deterministic) | Same prompt, same seed, greedy: the next-token distribution moves by up to 0.0017 with `q8_0` and 0.0144 with `turbo4`. Output-hash gates are only as sensitive as the decoded text. |
-| [Energy per token misleads when the setting changes the token count](docs/power-and-undervolt.md#energy-per-token-is-the-wrong-metric-when-the-setting-changes-the-token-count) | The setting with the best J/token cost up to 4.8x more energy per answer. |
-| [`GGML_VK_DISABLE_MMVQ=0` disables MMVQ](docs/rejected-settings.md#ggml_vk_disable_mmvq-responds-to-presence-not-value) | It is read with `getenv` and branches on presence. Cost us 9.1% of decode. |
+| GPU | Radeon RX 7900 XTX 24 GB (Navi 31, gfx1100) |
+| GPU profile | 272 W power cap, -75 mV, 2200 MHz maximum, see [power and undervolt](docs/power-and-undervolt.md) |
+| CPU | Ryzen 7 5700X since the evening of 5 December 2026, Ryzen 5 5600 before |
+| RAM | 64 GB in November and December, 96 GB on 30 and 31 October, 32 GB before that |
+| OS | Bazzite (Fedora based), Mesa RADV for Vulkan |
 
-## What is not new here
+The August and September build is pinned in [docs/setup.md](docs/setup.md).
 
-Worth saying up front, because the headline numbers are not the contribution.
+## Read this before you compare numbers
 
-Roughly 2x from speculative decoding on a dense model is consistent with what
-others have published. That undervolting this card improves efficiency at a
-small throughput cost is widely reported anecdotally, and our figures line up
-with those reports. Neither is presented as a discovery.
-
-The part we could not find an existing writeup of, and went looking for, is a
-check that an undervolt did not quietly change inference output. The advice we
-found treats "no crash, same tok/s" as sufficient. On this card an offset past
--100 mV silently stopped taking effect without crashing anything, so that check
-would have reported success. What we built instead, and what it does and does
-not establish, is [docs/output-stability.md](docs/output-stability.md).
-
-## Headline numbers
-
-Speculation and stability figures come from a 30-minute soak at
-272 W / -75 mV / 2200 MHz, 128K context, 1200 tokens per request. The power
-figures come from the cap and clock sweeps, two runs per setting, on identical
-generated text. Every row names its file in `data/manifest.csv`.
-
-| | |
-|---|---:|
-| decode, no speculation | 23.8 tok/s |
-| decode, `draft-mtp,ngram-map-k` | 47.6 tok/s |
-| board power vs stock 303 W | -9.9% |
-| energy per token vs stock | -7.9% (-13.9% with the clock cap) |
-| throughput cost of the cap | -2.2% |
-| junction max over 30 minutes | 86 C |
-| perplexity before / after soak | 5.9335 / 5.9335 |
-
-![Speculative decoding during the soak](charts/speculation-soak.svg)
-
-![Throughput moves, generated text does not](charts/output-stability.svg)
-
-## Configuration we settled on
-
-GPU, applied at boot by `scripts/amdgpu-profile.sh` with read-back verification
-and rollback:
-
-```
-power cap  272 W     (factory 303 W; never raised)
-undervolt  -75 mV
-max SCLK   2200 MHz
-ASPM       default
-```
-
-Server:
-
-```
---ctx-size 131072 --n-gpu-layers 99
---cache-type-k q8_0 --cache-type-v turbo4
---cache-type-k-draft q8_0 --cache-type-v-draft turbo4
---ubatch-size 1024 --batch-size 4096 --parallel 1 --threads 10
---temp 0.6 --top-p 0.95 --top-k 20 --min-p 0.05
---spec-type draft-mtp,ngram-map-k
---spec-draft-n-max 3 --spec-draft-p-min 0.60
---reasoning on --reasoning-effort medium
---reasoning-budget 8192 --reasoning-format deepseek
---mmproj mmproj-Q8_0.gguf --image-min-tokens 1024
-```
-
-Set `RADV_PERFTEST=nogttspill`. Do not set `GGML_VK_DISABLE_MMVQ` at all, not
-even to `0`.
-
-That is a single-stream configuration, which is what almost everything here was
-measured against. Serving several agents from one server needs `--parallel` above
-1 and `--kv-unified`, and behaves differently enough to be worth its own file:
-[docs/concurrency.md](docs/concurrency.md). Those runs are held to a lower
-standard than the rest, and say so.
-
-`turbo4` and `ngram-map-k` exist only in the fork this was built from;
-[docs/setup.md](docs/setup.md#which-results-depend-on-the-fork) separates the
-fork-dependent results from the ones that do not depend on the fork.
-
-## Limitations
-
-- One card, one machine, one model. Nothing here addresses silicon variation.
-- Several results depend on a `llama.cpp` fork and cannot be reproduced upstream.
-- The quality gate scored 24/24 in every condition. That is a ceiling, not a
-  win, and is [reported as such](docs/context-and-quality.md#the-quality-gate-hit-its-ceiling).
-- Sample sizes are small and stated per file in `data/manifest.csv`.
-- Our first repeatability gate was wrong. The
-  [corrected one](docs/output-stability.md#why-position-by-position-and-not-run-against-run)
-  is what produced the results above.
+- Most rows are single runs. Treat a difference of a few percent as noise.
+- A completed run means the server returned tokens. It says nothing about answer
+  quality unless the page mentions a check.
+- Many 512-token generations ignored the end-of-text token. The tail can repeat,
+  and repeated text makes speculative decoding look faster.
+- The table is a selection, not every run. The rules are in
+  [benchmarks/README.md](benchmarks/README.md).
 
 ## Layout
 
 ```
-docs/     the write-up, one file per topic
-data/     raw per-request records, one file per experiment
-          manifest.csv maps every file to the experiment, the GPU profile in
-          effect, the producing script, its record count and its SHA-256
-prompts/  the fixed prompts and replayed session the benchmarks use
-scripts/  the benchmark harness and the GPU profile script
-charts/   SVG charts and make_charts.py, which regenerates them from data/
+models/              one page per model: settings, results, failures
+benchmarks/          runs.csv, its column guide and the export script
+docs/                the Qwen3.8-27B study, start with docs/qwen3.8-27b.md
+data/ prompts/ scripts/ charts/    raw data and tools for that study
 ```
 
-Every figure quoted in `docs/` names the file it came from. If one does not,
-that is a bug worth reporting.
+`scripts/check.sh` validates the data, the links and the numbers quoted in
+`models/`.
 
-Start with [docs/setup.md](docs/setup.md), then
-[docs/methodology.md](docs/methodology.md) if you intend to trust a number, then
-whichever result file you came for.
+This repository was called `rx7900xtx-qwen3.8-27b-tuning`. GitHub redirects the old
+address. The former front page is now [docs/qwen3.8-27b.md](docs/qwen3.8-27b.md).
 
-`scripts/check.sh` re-validates the data files, rebuilds the manifest and the
-charts, and fails if anything committed is stale.
+## License
 
-## Reusing this
+Code and `docs/` are MIT, see [LICENSE](LICENSE). Measurements in `data/` and
+`benchmarks/`, this page and the text in `models/` are
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `prompts/` contains
+llama.cpp source under [its own license](prompts/LICENSE.llama.cpp).
+Model weights are not included.
 
-Scripts and code under `scripts/` and `charts/` are MIT; see [LICENSE](LICENSE).
-Measurements under `data/` are CC BY 4.0; see
-[data/LICENSE](data/LICENSE). The scripts are commented in Polish; `docs/` is
-the English account of what they do.
-
-Everything here remains one machine's measurements. If you reproduce any of it
-on another card, an issue is welcome; [CONTRIBUTING.md](CONTRIBUTING.md) says
-what makes such a report readable.
+Results from another card are welcome as an issue.
+[CONTRIBUTING.md](CONTRIBUTING.md) lists what to include.

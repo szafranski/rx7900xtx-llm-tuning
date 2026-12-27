@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Validate the committed data, manifest and charts. Run before committing.
+# Validate the committed data, tables, links and charts. Run before committing.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 fail=0
@@ -17,7 +17,7 @@ for p in sorted(pathlib.Path("data").glob("*.jsonl")):
             json.loads(line)
         except json.JSONDecodeError as e:
             bad.append(f"{p}:{i}: {e}")
-for p in sorted(pathlib.Path("data").glob("*.json")):
+for p in sorted([*pathlib.Path("data").glob("*.json"), *pathlib.Path("benchmarks").rglob("*.json")]):
     try:
         json.loads(p.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
@@ -33,10 +33,10 @@ else note "September data" "FAIL"; fail=1; fi
 # 2. scripts parse
 syn=0
 for f in scripts/*.sh; do bash -n "$f" || { note "syntax $f" "FAIL"; syn=1; }; done
-for f in scripts/*.py charts/*.py; do
+for f in scripts/*.py charts/*.py benchmarks/*.py; do
   python3 -m py_compile "$f" 2>/dev/null || { note "syntax $f" "FAIL"; syn=1; }
 done
-rm -rf scripts/__pycache__ charts/__pycache__
+rm -rf scripts/__pycache__ charts/__pycache__ benchmarks/__pycache__
 if [ "$syn" = 0 ]; then note "script syntax" "ok"; else fail=1; fi
 
 # 3. manifest and charts are regenerable and unchanged
@@ -54,26 +54,33 @@ else
   fail=1
 fi
 
-# 4. nothing host-specific slipped in.
-# Patterns are split so this file never contains the literals it searches for,
-# which also stops a sanitiser pass from rewriting the check itself.
-u='pf'; u="${u}abi"
-n='Fabi'; n="${n}szewski"
-h='atomic-pc|agentsjump|claudejump|llamaproxy|gpuremote|lumo-pve'
-pat="$u|/var/home/|$n|($h)"
-pat="$pat"'|[A-Za-z0-9-]+\.lan\b'
+# 4. benchmark table, quoted numbers and links
+run() { name=$1; shift
+  if out=$("$@" 2>&1); then note "$name" "ok"; else echo "$out"; note "$name" "FAIL"; fail=1; fi; }
+run "benchmark table" python3 benchmarks/export.py --check
+run "links and numbers" python3 scripts/check_docs.py
+
+# 5. nothing host-specific slipped in.
+# Machine-specific names go in .private-patterns, one regex per line. Git ignores
+# that file, so the names themselves are not published.
+pat='/var/home/|[A-Za-z0-9-]+\.lan\b'
 # Full dotted quads only: a three-group form matches log timestamps like
 # "1.10.991.337" in kv-startup-128k.log.
 pat="$pat"'|\b(10(\.[0-9]{1,3}){3}|192\.168(\.[0-9]{1,3}){2}|172\.(1[6-9]|2[0-9]|3[01])(\.[0-9]{1,3}){2})\b'
 pat="$pat"'|([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
 pat="$pat"'|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'
+if [ -s .private-patterns ]; then pat="$pat|$(paste -sd'|' .private-patterns)"
+else note "private patterns" "not checked, no .private-patterns file"; fi
 # Elapsed log clocks can look like private IPs (four dotted numeric groups).
 # Strip only a leading clock in a .log hit, then rescan the rest of that line.
 # An actual address later on the same line must still fail this check.
-hits=$(grep -rInE "$pat" . --exclude-dir=.git --exclude=check.sh |
+hits=$(grep -rInE "$pat" . --exclude-dir=.git --exclude=check.sh --exclude=.private-patterns |
   sed -E 's/^([^:]+\.log:[0-9]+:)[0-9]+(\.[0-9]+){3} ([IWE]) /\1\3 /' |
   grep -E "$pat" || true)
-if [ -n "$hits" ]; then echo "$hits"; note "no host identifiers" "FAIL"; fail=1
+if [ -s .private-patterns ]; then
+  hits=$(printf '%s\n%s' "$hits" "$(grep -HnEf .private-patterns scripts/check.sh)" | sed '/^$/d')
+fi
+if [ -n "$hits" ]; then echo "$hits" | cut -d: -f1,2; note "no host identifiers" "FAIL"; fail=1
 else note "no host identifiers" "ok"; fi
 
 exit $fail
