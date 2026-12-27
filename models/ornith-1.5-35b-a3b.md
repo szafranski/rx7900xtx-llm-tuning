@@ -3,9 +3,9 @@
 Tested on 6 December 2026 with `Ornith-1.5-35B-A3B-AD-Q4_K-IQ4_XS-Shisa-12K-MTP-Q4_0.gguf`,
 fully in VRAM. The longest prompt was 32,768 tokens.
 
-[AtomicChat](https://huggingface.co/AtomicChat/Ornith-1.5-35B-A3B-GGUF) publishes the
-AD-Q4_K-IQ4_XS weights without this MTP head. Our file had a separate Q4_0 head
-added, and we did not record its source.
+A file with this exact name is in
+[BillFan666/Ornith-1.5-35B-A3B-ADQ4-Shisa12K-MTP-GGUF](https://huggingface.co/BillFan666/Ornith-1.5-35B-A3B-ADQ4-Shisa12K-MTP-GGUF).
+We did not record a hash to confirm that it is the same one.
 
 | Engine | Draft | Prompt | PP | TG | TTFT s | Peak VRAM MiB | Run |
 |---|---|---:|---:|---:|---:|---:|---|
