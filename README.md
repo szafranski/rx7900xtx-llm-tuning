@@ -93,11 +93,11 @@ The August and September build is pinned in [docs/setup.md](docs/setup.md).
 ## Layout
 
 ```
-models/              one page per model: settings, results, failures
-benchmarks/          runs.csv, its column guide and the export script
-docs/                the Qwen3.8-27B study, start with docs/qwen3.8-27b.md
-data/ prompts/ scripts/             raw data and tools for that study
-charts/              charts and the script that draws them
+models/                  one page per model: settings, results, failures
+benchmarks/              runs.csv, its column guide and the export script
+docs/                    the Qwen3.8-27B study, start with docs/qwen3.8-27b.md
+data/ prompts/ scripts/  raw data and tools for that study
+charts/                  charts and the script that draws them
 ```
 
 `scripts/check.sh` validates the data, the links and the numbers quoted in
