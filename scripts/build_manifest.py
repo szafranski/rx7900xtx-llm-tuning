@@ -37,6 +37,7 @@ EXPERIMENTS = {
     "soak-efficient-nospec-runs.jsonl": ("30 min soak, per-request records and output hashes", "272 W, -75 mV, 2200 MHz, no speculation", "soak-and-output-gate.sh"),
     "reference-sequence-ngram.json":    ("Reference output-hash sequence the gate compares against", "272 W, -75 mV, 2200 MHz, ngram-map-k", "soak-and-output-gate.sh"),
     "reference-sequence-nospec.json":   ("Reference output-hash sequence the gate compares against", "272 W, -75 mV, 2200 MHz, no speculation", "soak-and-output-gate.sh"),
+    "prompt-cache-ram-2026-12.jsonl": ("December prompt cache in RAM, on and off, with a busy second slot", "272 W, -75 mV, 2200 MHz; ctx147456, parallel2, Q4", "not published"),
     "perplexity-chunks.txt":       ("Per-chunk perplexity, wikitext-2 test split", "factory", "bench-idle.sh"),
     "quality-keys.json":           ("Answer keys for the keyed retrieval tasks", "n/a", "gen_quality_corpus.py"),
     "quality-keys-hard.json":      ("Answer keys for the harder keyed tasks", "n/a", "gen_quality_corpus_hard.py"),

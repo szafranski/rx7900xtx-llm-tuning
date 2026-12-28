@@ -25,13 +25,16 @@ prompt cache.
 | Strata 0.2.22 | 256,688 | 2034.4 | 66.6 | 126.49 | 22262 | `b83605495870` |
 | Strata 0.2.28 | 256,688 | 2013.1 | 66.5 | 127.84 | 22263 | `7fc0c214286f` |
 | Strata 0.2.28 | 256,688 | 2025.0 | 69.9 | 127.09 | 22263 | `c9fc5f06cd11` |
+| Strata-rdna3, images on | 256,646 | 3081.5 | 80.5 | 83.97 | 23070 | `66ba286235cd#256k` |
 | Strata-rdna3 | 256,688 | 3136.8 | 85.1 | 82.17 | 24100 | `4ee0faa06cda#B2-256k` |
 
 Versions 0.2.22 and 0.2.28 performed the same within the spread of two runs.
 [Strata-rdna3](https://github.com/nicejunjie/Strata-rdna3) (commit
 `c3869ba76ecc`) returned the first reasoning token 45 s sooner, but visible text
 came only after 167 s, because it processed the prompt twice. The next section
-explains why. With the different settings, its TG is not directly comparable.
+explains why. The run with images enabled had no reasoning budget, processed the
+prompt once and showed visible text after 90 s. It used `--vram-reserve-mib 3072`,
+and its summary stopped unfinished when the context was full. With the different settings, its TG is not directly comparable.
 
 ## Strata and Strata-rdna3 at 33k tokens
 
@@ -43,6 +46,9 @@ Same session, order A, B, A, B, with a reasoning budget of 128 tokens.
 | Strata-rdna3 | 2711.7 | 84.8 | 12.57 | 25.36 | `f7262ac44542#B1` |
 | Strata 0.2.28 | 2087.2 | 73.8 | 16.23 | 33.80 | `bfc8f240876d#A2` |
 | Strata-rdna3 | 2008.3 | 77.3 | 19.19 | 31.64 | `4ee0faa06cda#B2` |
+
+With images enabled, Strata-rdna3 reached PP 2193.2, TG 84.7 and a first token after
+15.45 s on the same text (`f69244790ceb#32k`).
 
 Both engines process the whole prompt a second time when the reasoning budget
 closes the thinking phase. That is why visible text comes so much later than the

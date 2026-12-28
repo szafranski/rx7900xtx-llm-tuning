@@ -166,12 +166,13 @@ THEMES = {  # GitHub shows one or the other through <picture> in README.md
     "dark": dict(bg="#191919", ink="#efefef", muted="#9c9c9c", base="#474747", tg="#338ced", pp="#e76624"),
 }
 OVERVIEW = [  # run id in benchmarks/runs.csv, model, engine; None is the 27B record in data/
+    ("d737935fda4d#240k", "Qwen4-35B-A3B", "Strata-rdna3, DFlash2, 76 tokens out"),
     ("e834d86a1175", "Qwen4-35B-A3B", "llama.cpp Vulkan, MTP"),
     ("d2b14a18c1a8", "Qwen4-35B-A3B", "Avalon ROCm, no draft"),
-    ("4ee0faa06cda#B2-256k", "Qwen3.8 Flash-Next", "Strata-rdna3, MTP"),
+    ("66ba286235cd#256k", "Qwen3.8 Flash-Next", "Strata-rdna3, MTP"),
     ("c9fc5f06cd11", "Qwen3.8 Flash-Next", "Strata HIP, MTP"),
-    ("3637bed41580#245k", "Muse Glimmer 1.5 30B", "llama.cpp ROCm, DFlash2"),
-    ("2d033b811dd6#241k-image-gpu", "NemoChonk Nano 95B-A7B", "Strata HIP, with an image"),
+    ("1c026f001404#240k", "Muse Glimmer 1.5 30B", "llama.cpp ROCm, DFlash2"),
+    ("e97237ec1a18#240k", "NemoChonk Nano 95B-A7B", "Strata HIP"),
     ("04077602a7fd", "Inkling 2 Mini", "Strata HIP, DFlash2"),
     (None, "Qwen3.8-27B", "llama.cpp Vulkan fork, MTP"),
 ]

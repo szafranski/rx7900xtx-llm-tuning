@@ -1,6 +1,6 @@
 # Tuning Qwen3.8-27B on a Radeon RX 7900 XTX
 
-> August and September 2026, on the earlier Ryzen 5 5600 / 32 GB host. Other models are in the [main README](../README.md).
+> August and September 2026, on the earlier Ryzen 5 5600 / 32 GB host, plus one [December check](#december-2026-check). Other models are in the [main README](../README.md).
 
 A measurement log from tuning a single 24 GB RDNA3 card for local LLM
 inference: power cap, undervolt, clock limit, speculative decoding, KV cache
@@ -60,6 +60,22 @@ generated text. Every row names its file in `data/manifest.csv`.
 ![Speculative decoding during the soak](../charts/speculation-soak.svg)
 
 ![Throughput moves, generated text does not](../charts/output-stability.svg)
+
+## December 2026 check
+
+Measured on 28 December 2026 with the Ryzen 7 5700X, 64 GB of RAM and a newer commit
+of the same fork (`tqp-v0.4.0`, `bcb85fc`). UD-Q4_K_XL weights, 147,456 context, KV
+`q8_0`/`turbo4`, `draft-mtp,ngram-map-k` with a maximum of 3, projector loaded. One run
+per length, a question about source code, 1024 tokens out, nothing cached.
+
+| Prompt | PP | TG | TTFT s | Draft accepted | Run |
+|---:|---:|---:|---:|---:|---|
+| 26,004 | 592.3 | 48.4 | 43.93 | 592/903 | `9aa04c2c6ccb#26k` |
+| 130,096 | 313.6 | 30.3 | 414.98 | 601/936 | `9aa04c2c6ccb#130k` |
+
+Peak VRAM for the whole server run was 23,429 MiB, with about 1.1 GiB free. Both
+answers were cut at the token limit, the first one while still reasoning, and were
+not graded.
 
 ## Configuration we settled on
 

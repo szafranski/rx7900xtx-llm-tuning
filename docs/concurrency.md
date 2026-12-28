@@ -63,6 +63,25 @@ touch them. In this run, reusing the stable prefix avoided nearly all of the
 prefill. A prefix that changes between turns cannot be reused, but we did not
 measure what breaks it.
 
+## Restoring a chat from the RAM cache can stall both slots
+
+Measured on 27 December 2026 with Q4 weights, a 147,456 context, two slots and
+`--kv-unified`. A client returned to an older chat of 5,200 to 6,200 tokens while the
+other slot was still generating. Four returns per setting:
+
+| | `--cache-ram 8192` | `--cache-ram 0` |
+|---|---:|---:|
+| time to first token after returning | 95.5 to 113.6 s | 7.7 to 9.3 s |
+
+With the cache on, the server spent 93 to 111 s copying the saved chat back to VRAM,
+and the other request waited too. With it off, the prompt was simply processed
+again. When the other slot was idle, the cache did help: 3.2 s against 6.5 s, medians
+of three. A chat that is still in its slot is reused
+either way.
+
+This is one build, commit `bcb85fc` of the Vulkan fork named in [setup.md](setup.md),
+and short chats. Per-request measurements are in `data/prompt-cache-ram-2026-12.jsonl`.
+
 ## The queue is invisible to the client
 
 Three requests at two slots. The third waits, and nothing tells the client that:

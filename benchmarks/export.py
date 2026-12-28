@@ -2,6 +2,7 @@
 """Build benchmarks/runs.csv from a private run registry, or check the published file.
 
     python3 benchmarks/export.py <path/to/runs.jsonl>   # rewrite registry rows, keep report rows
+    python3 benchmarks/export.py --missing <path/to/runs.jsonl>   # list new runs without a row, write nothing
     python3 benchmarks/export.py --check
 
 Only the fields built in row() are published. An unknown model, engine, build or
@@ -27,7 +28,7 @@ MODELS = {
     "Strata-Qwen3.8-Flash-Next-IQ3_S-256k-vision": "Qwen3.8 Flash-Next",
 }
 ENGINES = (("llama.cpp Vulkan", "llama.cpp Vulkan"), ("llama.cpp ROCm", "llama.cpp ROCm"),
-           ("Avalon", "Avalon ROCm"), ("Strata", "Strata HIP"))
+           ("Avalon", "Avalon ROCm"), ("Strata-rdna3", "Strata-rdna3 HIP"), ("Strata", "Strata HIP"))
 BUILDS = (("b13028 c8abb2d84", "b13028 (c8abb2d84)"), ("b12995 e86f02bcd", "b12995 (e86f02bcd)"),
           ("strix-halo-vulkan-mtp-test", "strix-halo MTP fork (ba5354d)"),
           ("bd30fae5f", "bd30fae5f, ROCm 10.2"),
@@ -39,7 +40,10 @@ WEIGHTS = (("ISTA GSQ-RCO IQ3_S", "GSQ-RCO IQ3_S"), ("GSQ-RCO IQ3_S", "GSQ-RCO I
            ("UD-IQ4_XS", "UD-IQ4_XS"), ("UD-Q6_K_XL", "UD-Q6_K_XL"), ("UD-Q4_K_XL", "UD-Q4_K_XL"),
            ("AD-Q4_K/IQ4_XS", "AD-Q4_K/IQ4_XS"))
 # These series store time to the visible answer and a PP averaged over two prefills.
-SKIP_SERIES = re.compile("rdna3|pool-workers")
+SKIP_SERIES = {"2026-12-11-strata-rdna3", "2026-12-12-strata-rdna3-vision", "2026-12-12-strata-pool-workers"}
+# Runs up to here were compared with runs.csv by hand. Move the date after each review.
+# Left out on purpose: 7d3482f1171b and 3850285b5e1c, same-day 240k repeats of published Qwen4 rows.
+REVIEWED_UNTIL = "2026-12-28T12:00"
 DROP_ARGS = {"--host", "--port", "--alias", "--verbosity", "-lv", "--timeout", "--sleep-idle-seconds"}
 ALLOWED_ARGS = set("""
     --batch-size --cache-prompt --cache-ram --cache-reuse --cache-type-k --cache-type-k-draft
@@ -111,12 +115,14 @@ def coherent(prompt, pp, ttft, slack=1.1):
 
 def row(run):
     m = run.get("metrics") or {}
-    if run["source"] != "own" or run["termination"] != "completed" or SKIP_SERIES.search(run["series"]):
+    if run["source"] != "own" or run["termination"] != "completed" or run["series"] in SKIP_SERIES:
         return None
     if not all(m.get(k) for k in ("prompt_tokens", "pp_tps", "tg_tps", "ttft_s")):
         return None
     if not coherent(m["prompt_tokens"], m["pp_tps"], m["ttft_s"]):
         return None
+    if any("argv.json" in str(a) for a in run["config"]["server_args"]):
+        return None  # the log points to a file instead of listing the arguments
     args = clean_args(run["config"]["server_args"])
     stamp, tail = run["run_id"].split("-")[0], run["run_id"].rsplit("-", 1)[1]
     image = re.search(r"obrazem.*?(\d+x\d+)|(1 obraz PNG 96x96)", run["test"])
@@ -135,6 +141,22 @@ def row(run):
         "task_check": run["task_result"], "source": "registry", "note": NOTES.get(tail, ""),
         "server_args": " ".join(args),
     }
+
+
+def unpublished(runs, rows):
+    """Completed runs after the last review that have no row, so nothing is dropped silently."""
+    tails = {r["id"].split("-", 1)[1].split("#")[0] for r in rows}
+    return [r for r in runs if r["source"] == "own" and r["termination"] == "completed"
+            and r["started_utc"] > REVIEWED_UNTIL and r["run_id"].rsplit("-", 1)[1] not in tails]
+
+
+def missing(runs):
+    for r in unpublished(runs, read()):
+        print(f"NOT PUBLISHED: {r['run_id']} {r['series']} {r['test']}")
+
+
+def load(registry):
+    return [json.loads(line) for line in Path(registry).read_text().splitlines() if line.strip()]
 
 
 def read():
@@ -161,16 +183,19 @@ def check():
 
 
 def export(registry):
-    runs = [json.loads(line) for line in Path(registry).read_text().splitlines() if line.strip()]
+    runs = load(registry)
     rows = [r for r in map(row, runs) if r] + [r for r in read() if r["source"] == "report"]
     with CSV.open("w", newline="") as file:
         writer = csv.DictWriter(file, FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(sorted(rows, key=lambda r: r["id"]))
     check()
+    missing(runs)
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--missing":
+        sys.exit(missing(load(sys.argv[2])))
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
     check() if sys.argv[1] == "--check" else export(sys.argv[1])

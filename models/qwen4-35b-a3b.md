@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B on an RX 7900 XTX
 
-Tested from 4 to 17 December 2026. All experts fit in VRAM with IQ3_S and IQ4_XS
+Tested from 4 to 28 December 2026. All experts fit in VRAM with IQ3_S and IQ4_XS
 weights. The n-gram table (`per_layer_token_embd`, 20.3 GiB in Q8_0) stays in
 system RAM as a memory-mapped file.
 
@@ -21,6 +21,31 @@ llama-server \
 
 Weights: [ISTA-DASLab GSQ-RCO](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF).
 The n-gram table comes from [unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF).
+
+## Strata-rdna3
+
+Tested on 28 December. It gave the highest PP and TG we have recorded for this model
+at 240k, but the engines ran with different draft settings and the answer was short.
+[Strata-rdna3](https://github.com/nicejunjie/Strata-rdna3) v2.0.1 (`40aeb2f`), GSQ-RCO
+IQ3_S, DFlash2, 262,144 context, int8 KV, image encoder on the CPU. All experts were in
+VRAM.
+
+| Prompt | Output | PP | TG | TTFT s | Peak VRAM MiB | Run |
+|---:|---:|---:|---:|---:|---:|---|
+| 25,746 | 96 | 5942.3 | 254.8 | 4.36 | 19927 | `d737935fda4d#26k` |
+| 240,014 | 76 | 5596.4 | 245.0 | 43.03 | 19927 | `d737935fda4d#240k` |
+
+- Both answers are short. TG depends on how well the draft fits the text. In the same
+  run, 1,536-token answers reached 334.5 tok/s for code, 192.7 for Polish prose and
+  345.1 for a follow-up on the cached 240k prompt.
+- The 240,014-token prompt is the one used in the [Avalon](#avalon) table.
+- `--kv-grow` crashed at start with a GPU memory access fault. We run without it.
+- We patched the build locally: kernels for GGUF tensor types 18 and 22, a fix for
+  answers lost when the thinking ended with a quote or a backtick, and a server-side
+  logit bias. The unpatched release may not run these weights.
+- 25 of 25 tool-call tasks passed. In a blind check of Polish answers, Strata
+  without the draft made as many language errors as Avalon (8.7 and 9.2 per 10,000
+  characters).
 
 ## Vulkan or ROCm
 

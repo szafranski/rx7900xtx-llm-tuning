@@ -10,6 +10,7 @@ Downloads: [IQ3_S](https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGU
 | Weights | Context, KV | Draft | Prompt | Output | PP | TG | TTFT s | Run |
 |---|---|---|---:|---:|---:|---:|---:|---|
 | IQ3_S | 65,536, fp16 | DFlash2 | 34,078 | 125 | 1518.6 | 54.3 | 22.67 | `aeced464fbb2#iq3s` |
+| IQ3_S | 262,144, fp16 | DFlash2 | 38,231 | 512 | 1366.2 | 50.6 | 28.11 | `04077602a7fd#38k` |
 | SQv2-20 | 65,536, fp16 | DFlash2 | 34,078 | 134 | 1705.5 | 66.2 | 20.26 | `aeced464fbb2#sqv2` |
 | IQ3_S | 262,144, fp16 | DFlash2 | 129,977 | 512 | 1034.7 | 63.9 | 125.86 | `6955bc7f886a#draft-on` |
 | IQ3_S | 262,144, fp16 | off | 129,977 | 512 | 1035.9 | 24.7 | 125.72 | `6955bc7f886a#draft-off` |

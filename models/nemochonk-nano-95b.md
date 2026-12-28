@@ -12,11 +12,17 @@ We did not look for the minimum.
 |---|---:|---:|---:|---:|---:|---|
 | Text, 0.1.85 | 31,913 | 256 | 982.3 | 54.9 | 32.65 | `b3dc49e22239#32k` |
 | Text, 0.1.85 | 245,629 | 8 | 706.9 | 52.1 | 347.8 | `b3dc49e22239#245k` |
+| Text, 0.1.88 | 60,213 | 300 | 1089.2 | 57.5 | 55.66 | `e97237ec1a18#60k` |
+| Text, 0.1.88 | 239,948 | 300 | 803.0 | 49.4 | 299.38 | `e97237ec1a18#240k` |
 | 4K image at the end, encoder on CPU, 0.1.88 | 241,212 | 172 | 632.9 | 48.2 | 443.1 | `0da8c25316ba#241k-image-cpu` |
 | 4K image at the end, encoder on GPU, 0.1.88 | 241,212 | - | 602.2 | 44.3 | 403.3 | `2d033b811dd6#241k-image-gpu` |
 
 The 245k request was a needle test and the answer was correct. Its TG comes from
-8 tokens. With an 8,192 context the model generated about 62 tok/s on short prompts.
+8 tokens, so do not compare it with the 240k row. On one identical 240k request our
+0.1.88 profiles read the prompt 13 to 14% faster than our 0.1.85 profile and generated
+11 to 13% slower. Memory settings and the number of experts in VRAM differed too, so
+this does not isolate the version. With an 8,192 context the model generated about
+62 tok/s on short prompts.
 
 ## Engine arguments
 

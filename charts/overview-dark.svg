@@ -1,59 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 528" width="880" height="528" role="img" aria-labelledby="t d" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
-<title id="t">One RX 7900 XTX with about 250,000 tokens of input</title><desc id="d">Generation and prompt speed in tokens per second. Qwen4-35B-A3B, llama.cpp Vulkan, MTP: 112 and 1,272; Qwen4-35B-A3B, Avalon ROCm, no draft: 100 and 4,294; Qwen3.8 Flash-Next, Strata-rdna3, MTP: 85 and 3,137; Qwen3.8 Flash-Next, Strata HIP, MTP: 70 and 2,025; Muse Glimmer 1.5 30B, llama.cpp ROCm, DFlash2: 76 and 583; NemoChonk Nano 95B-A7B, Strata HIP, with an image: 44 and 602; Inkling 2 Mini, Strata HIP, DFlash2: 25 and 757; Qwen3.8-27B, llama.cpp Vulkan fork, MTP: 18 and 183</desc>
-<rect width="880" height="528" rx="8" fill="#191919"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 574" width="880" height="574" role="img" aria-labelledby="t d" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<title id="t">One RX 7900 XTX with about 250,000 tokens of input</title><desc id="d">Generation and prompt speed in tokens per second. Qwen4-35B-A3B, Strata-rdna3, DFlash2, 76 tokens out: 245 and 5,596; Qwen4-35B-A3B, llama.cpp Vulkan, MTP: 112 and 1,272; Qwen4-35B-A3B, Avalon ROCm, no draft: 100 and 4,294; Qwen3.8 Flash-Next, Strata-rdna3, MTP: 80 and 3,082; Qwen3.8 Flash-Next, Strata HIP, MTP: 70 and 2,025; Muse Glimmer 1.5 30B, llama.cpp ROCm, DFlash2: 37 and 587; NemoChonk Nano 95B-A7B, Strata HIP: 49 and 803; Inkling 2 Mini, Strata HIP, DFlash2: 25 and 757; Qwen3.8-27B, llama.cpp Vulkan fork, MTP: 18 and 183</desc>
+<rect width="880" height="574" rx="8" fill="#191919"/>
 <text x="24" y="38" font-size="21" font-weight="700" fill="#efefef">One RX 7900 XTX with about 250,000 tokens of input</text>
 <text x="24" y="60" font-size="13" fill="#9c9c9c">Tokens per second, higher is better. Prompts of 227k to 257k tokens.</text>
 <text x="250" y="98" font-size="14" font-weight="600" fill="#efefef">Writing the answer</text>
 <path d="M250 125.0h236.0q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-236.0z" fill="#338ced"/>
-<text x="498.0" y="140.0" font-size="14" font-weight="600" fill="#efefef">112</text>
-<path d="M250 171.0h210.7q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-210.7z" fill="#338ced"/>
-<text x="472.7" y="186.0" font-size="14" font-weight="600" fill="#efefef">100</text>
-<path d="M250 217.0h178.4q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-178.4z" fill="#338ced"/>
-<text x="440.4" y="232.0" font-size="14" font-weight="600" fill="#efefef">85</text>
-<path d="M250 263.0h145.8q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-145.8z" fill="#338ced"/>
-<text x="407.8" y="278.0" font-size="14" font-weight="600" fill="#efefef">70</text>
-<path d="M250 309.0h159.5q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-159.5z" fill="#338ced"/>
-<text x="421.5" y="324.0" font-size="14" font-weight="600" fill="#efefef">76</text>
-<path d="M250 355.0h90.9q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-90.9z" fill="#338ced"/>
-<text x="352.9" y="370.0" font-size="14" font-weight="600" fill="#efefef">44</text>
-<path d="M250 401.0h48.9q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-48.9z" fill="#338ced"/>
-<text x="310.9" y="416.0" font-size="14" font-weight="600" fill="#efefef">25</text>
-<path d="M250 447.0h34.8q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-34.8z" fill="#338ced"/>
-<text x="296.8" y="462.0" font-size="14" font-weight="600" fill="#efefef">18</text>
-<line x1="250" y1="112" x2="250" y2="480" stroke="#474747"/>
+<text x="498.0" y="140.0" font-size="14" font-weight="600" fill="#efefef">245</text>
+<path d="M250 171.0h105.7q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-105.7z" fill="#338ced"/>
+<text x="367.7" y="186.0" font-size="14" font-weight="600" fill="#efefef">112</text>
+<path d="M250 217.0h94.2q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-94.2z" fill="#338ced"/>
+<text x="356.2" y="232.0" font-size="14" font-weight="600" fill="#efefef">100</text>
+<path d="M250 263.0h74.9q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-74.9z" fill="#338ced"/>
+<text x="336.9" y="278.0" font-size="14" font-weight="600" fill="#efefef">80</text>
+<path d="M250 309.0h64.5q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-64.5z" fill="#338ced"/>
+<text x="326.5" y="324.0" font-size="14" font-weight="600" fill="#efefef">70</text>
+<path d="M250 355.0h32.6q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-32.6z" fill="#338ced"/>
+<text x="294.6" y="370.0" font-size="14" font-weight="600" fill="#efefef">37</text>
+<path d="M250 401.0h44.4q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-44.4z" fill="#338ced"/>
+<text x="306.4" y="416.0" font-size="14" font-weight="600" fill="#efefef">49</text>
+<path d="M250 447.0h20.2q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-20.2z" fill="#338ced"/>
+<text x="282.2" y="462.0" font-size="14" font-weight="600" fill="#efefef">25</text>
+<path d="M250 493.0h13.7q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-13.7z" fill="#338ced"/>
+<text x="275.7" y="508.0" font-size="14" font-weight="600" fill="#efefef">18</text>
+<line x1="250" y1="112" x2="250" y2="526" stroke="#474747"/>
 <text x="560" y="98" font-size="14" font-weight="600" fill="#efefef">Reading the prompt, first pass</text>
-<path d="M560 125.0h67.1q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-67.1z" fill="#e76624"/>
-<text x="639.1" y="140.0" font-size="14" font-weight="600" fill="#efefef">1,272</text>
-<path d="M560 171.0h236.0q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-236.0z" fill="#e76624"/>
-<text x="808.0" y="186.0" font-size="14" font-weight="600" fill="#efefef">4,294</text>
-<path d="M560 217.0h171.3q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-171.3z" fill="#e76624"/>
-<text x="743.3" y="232.0" font-size="14" font-weight="600" fill="#efefef">3,137</text>
-<path d="M560 263.0h109.2q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-109.2z" fill="#e76624"/>
-<text x="681.2" y="278.0" font-size="14" font-weight="600" fill="#efefef">2,025</text>
-<path d="M560 309.0h28.6q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-28.6z" fill="#e76624"/>
-<text x="600.6" y="324.0" font-size="14" font-weight="600" fill="#efefef">583</text>
-<path d="M560 355.0h29.7q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-29.7z" fill="#e76624"/>
-<text x="601.7" y="370.0" font-size="14" font-weight="600" fill="#efefef">602</text>
-<path d="M560 401.0h38.3q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-38.3z" fill="#e76624"/>
-<text x="610.3" y="416.0" font-size="14" font-weight="600" fill="#efefef">757</text>
-<path d="M560 447.0h6.2q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-6.2z" fill="#e76624"/>
-<text x="578.2" y="462.0" font-size="14" font-weight="600" fill="#efefef">183</text>
-<line x1="560" y1="112" x2="560" y2="480" stroke="#474747"/>
+<path d="M560 125.0h236.0q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-236.0z" fill="#e76624"/>
+<text x="808.0" y="140.0" font-size="14" font-weight="600" fill="#efefef">5,596</text>
+<path d="M560 171.0h50.5q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-50.5z" fill="#e76624"/>
+<text x="622.5" y="186.0" font-size="14" font-weight="600" fill="#efefef">1,272</text>
+<path d="M560 217.0h180.1q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-180.1z" fill="#e76624"/>
+<text x="752.1" y="232.0" font-size="14" font-weight="600" fill="#efefef">4,294</text>
+<path d="M560 263.0h128.1q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-128.1z" fill="#e76624"/>
+<text x="700.1" y="278.0" font-size="14" font-weight="600" fill="#efefef">3,082</text>
+<path d="M560 309.0h82.8q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-82.8z" fill="#e76624"/>
+<text x="654.8" y="324.0" font-size="14" font-weight="600" fill="#efefef">2,025</text>
+<path d="M560 355.0h21.2q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-21.2z" fill="#e76624"/>
+<text x="593.2" y="370.0" font-size="14" font-weight="600" fill="#efefef">587</text>
+<path d="M560 401.0h30.4q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-30.4z" fill="#e76624"/>
+<text x="602.4" y="416.0" font-size="14" font-weight="600" fill="#efefef">803</text>
+<path d="M560 447.0h28.4q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-28.4z" fill="#e76624"/>
+<text x="600.4" y="462.0" font-size="14" font-weight="600" fill="#efefef">757</text>
+<path d="M560 493.0h3.9q3.9 0 3.9 3.9v12.1q0 3.9 -3.9 3.9h-3.9z" fill="#e76624"/>
+<text x="575.9" y="508.0" font-size="14" font-weight="600" fill="#efefef">183</text>
+<line x1="560" y1="112" x2="560" y2="526" stroke="#474747"/>
 <text x="24" y="133.0" font-size="14" font-weight="600" fill="#efefef">Qwen4-35B-A3B</text>
-<text x="24" y="150.0" font-size="12" fill="#9c9c9c">llama.cpp Vulkan, MTP</text>
+<text x="24" y="150.0" font-size="12" fill="#9c9c9c">Strata-rdna3, DFlash2, 76 tokens out</text>
 <text x="24" y="179.0" font-size="14" font-weight="600" fill="#efefef">Qwen4-35B-A3B</text>
-<text x="24" y="196.0" font-size="12" fill="#9c9c9c">Avalon ROCm, no draft</text>
-<text x="24" y="225.0" font-size="14" font-weight="600" fill="#efefef">Qwen3.8 Flash-Next</text>
-<text x="24" y="242.0" font-size="12" fill="#9c9c9c">Strata-rdna3, MTP</text>
+<text x="24" y="196.0" font-size="12" fill="#9c9c9c">llama.cpp Vulkan, MTP</text>
+<text x="24" y="225.0" font-size="14" font-weight="600" fill="#efefef">Qwen4-35B-A3B</text>
+<text x="24" y="242.0" font-size="12" fill="#9c9c9c">Avalon ROCm, no draft</text>
 <text x="24" y="271.0" font-size="14" font-weight="600" fill="#efefef">Qwen3.8 Flash-Next</text>
-<text x="24" y="288.0" font-size="12" fill="#9c9c9c">Strata HIP, MTP</text>
-<text x="24" y="317.0" font-size="14" font-weight="600" fill="#efefef">Muse Glimmer 1.5 30B</text>
-<text x="24" y="334.0" font-size="12" fill="#9c9c9c">llama.cpp ROCm, DFlash2</text>
-<text x="24" y="363.0" font-size="14" font-weight="600" fill="#efefef">NemoChonk Nano 95B-A7B</text>
-<text x="24" y="380.0" font-size="12" fill="#9c9c9c">Strata HIP, with an image</text>
-<text x="24" y="409.0" font-size="14" font-weight="600" fill="#efefef">Inkling 2 Mini</text>
-<text x="24" y="426.0" font-size="12" fill="#9c9c9c">Strata HIP, DFlash2</text>
-<text x="24" y="455.0" font-size="14" font-weight="600" fill="#efefef">Qwen3.8-27B</text>
-<text x="24" y="472.0" font-size="12" fill="#9c9c9c">llama.cpp Vulkan fork, MTP</text>
-<text x="24" y="510" font-size="12" fill="#9c9c9c">Not a ranking: weights, prompts and answer lengths differ, and most rows are single runs.</text>
+<text x="24" y="288.0" font-size="12" fill="#9c9c9c">Strata-rdna3, MTP</text>
+<text x="24" y="317.0" font-size="14" font-weight="600" fill="#efefef">Qwen3.8 Flash-Next</text>
+<text x="24" y="334.0" font-size="12" fill="#9c9c9c">Strata HIP, MTP</text>
+<text x="24" y="363.0" font-size="14" font-weight="600" fill="#efefef">Muse Glimmer 1.5 30B</text>
+<text x="24" y="380.0" font-size="12" fill="#9c9c9c">llama.cpp ROCm, DFlash2</text>
+<text x="24" y="409.0" font-size="14" font-weight="600" fill="#efefef">NemoChonk Nano 95B-A7B</text>
+<text x="24" y="426.0" font-size="12" fill="#9c9c9c">Strata HIP</text>
+<text x="24" y="455.0" font-size="14" font-weight="600" fill="#efefef">Inkling 2 Mini</text>
+<text x="24" y="472.0" font-size="12" fill="#9c9c9c">Strata HIP, DFlash2</text>
+<text x="24" y="501.0" font-size="14" font-weight="600" fill="#efefef">Qwen3.8-27B</text>
+<text x="24" y="518.0" font-size="12" fill="#9c9c9c">llama.cpp Vulkan fork, MTP</text>
+<text x="24" y="556" font-size="12" fill="#9c9c9c">Not a ranking: weights, prompts and answer lengths differ, and most rows are single runs.</text>
 </svg>

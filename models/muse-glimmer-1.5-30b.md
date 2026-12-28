@@ -1,6 +1,6 @@
 # Muse Glimmer 1.5 30B on an RX 7900 XTX
 
-Tested from 20 to 22 December 2026 with unsloth's UD-Q4_K_XL weights and the
+Tested from 20 to 28 December 2026 with unsloth's UD-Q4_K_XL weights and the
 DFlash2 Q4_K_M drafter on llama.cpp ROCm. Model and drafter fit in VRAM with a
 262,144-token context and q8_0 KV cache.
 
@@ -31,12 +31,16 @@ For images add `--mmproj <projector> --mmproj-offload --image-max-tokens 1024`.
 |---|---:|---:|---:|---:|---:|---:|---|
 | b13028 | 120,000 | 256 | 731.7 | 83.0 | 164.02 | 21134 | `3637bed41580#120k` |
 | b13028 | 245,000 | 256 | 582.6 | 76.3 | 420.59 | 21134 | `3637bed41580#245k` |
+| b13584, question about code | 59,997 | 1024 | 813.5 | 46.8 | 73.84 | 22442 | `1c026f001404#60k` |
+| b13584, question about code | 243,683 | 1024 | 586.9 | 37.4 | 415.49 | 22442 | `1c026f001404#240k` |
 | b13584, image at the end | 250,008 | 98 | 578.7 | 65.4 | 432.5 | 23218 | `d7a99cf5015f#250k-image` |
 
 The first two prompts were raw code cut inside a table of hex constants. The
-output continued that table, which is easy to draft, so expect a lower TG on
-normal work. The third request read a code from a 3840x2160 image after 249,000
-tokens of text and answered correctly.
+output continued that table, which is easy to draft. The next two asked a question
+about the code, with a newer build, longer answers, the projector loaded and reasoning
+effort `medium`. They are closer to normal work. DFlash2 acceptance was 25% and 27%.
+The last request read a code from a 3840x2160 image after 249,000 tokens of text and
+answered correctly.
 
 ## Batch size
 

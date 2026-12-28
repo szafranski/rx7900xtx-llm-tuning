@@ -10,7 +10,7 @@ GitHub can search inside it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/overview-dark.svg">
-  <img src="charts/overview-light.svg" width="880" alt="Generation and prompt speed of eight setups at about 250,000 input tokens. The table below has the same numbers.">
+  <img src="charts/overview-light.svg" width="880" alt="Generation and prompt speed of nine setups at about 250,000 input tokens. The table below has these numbers and one shorter run.">
 </picture>
 
 ## What runs at long context
@@ -21,13 +21,15 @@ the time to the first token.
 
 | Model | Weights and engine | Prompt tokens | PP | TG | TTFT | Peak VRAM | Details |
 |---|---|---:|---:|---:|---:|---:|---|
+| Qwen4-35B-A3B | GSQ-RCO IQ3_S, Strata-rdna3 with local patches, DFlash2 | 240,014 | 5596 | 245 | 43 s | 19.5 GiB | [page](models/qwen4-35b-a3b.md#strata-rdna3) |
 | Qwen4-35B-A3B | GSQ-RCO IQ3_S, llama.cpp Vulkan, MTP | 240,015 | 1272 | 112 | 189 s | 21.8 GiB | [page](models/qwen4-35b-a3b.md) |
 | Qwen4-35B-A3B | GSQ-RCO IQ3_S, Avalon ROCm, no draft | 240,014 | 4294 | 100 | 56 s | 20.8 GiB | [page](models/qwen4-35b-a3b.md#avalon) |
-| Qwen3.8 Flash-Next | GSQ-RCO IQ3_S, Strata-rdna3, MTP | 256,688 | 3137 | 85 | 82 s | 23.5 GiB | [page](models/qwen3.8-flash-next.md) |
+| Qwen3.8 Flash-Next | GSQ-RCO IQ3_S, Strata-rdna3, MTP | 256,646 | 3082 | 80 | 84 s | 22.5 GiB | [page](models/qwen3.8-flash-next.md) |
 | Qwen3.8 Flash-Next | GSQ-RCO IQ3_S, Strata HIP, MTP | 256,688 | 2025 | 70 | 127 s | 21.7 GiB | [page](models/qwen3.8-flash-next.md) |
-| Muse Glimmer 1.5 30B | UD-Q4_K_XL, llama.cpp ROCm, DFlash2 | 245,000 | 583 | 76 | 421 s | 20.6 GiB | [page](models/muse-glimmer-1.5-30b.md) |
+| Muse Glimmer 1.5 30B | UD-Q4_K_XL, llama.cpp ROCm, DFlash2 | 243,683 | 587 | 37 | 415 s | 21.9 GiB | [page](models/muse-glimmer-1.5-30b.md) |
 | Inkling 2 Mini | GSQ-RCO IQ3_S, Strata HIP, DFlash2 | 226,978 | 757 | 25 | 300 s | 20.8 GiB | [page](models/inkling-2-mini.md) |
-| NemoChonk Nano 95B-A7B | Ultra, Strata HIP, image encoder on GPU | 241,212 | 602 | 44 | 403 s | 22.6 GiB | [page](models/nemochonk-nano-95b.md) |
+| NemoChonk Nano 95B-A7B | Ultra, Strata HIP | 239,948 | 803 | 49 | 299 s | 22.9 GiB | [page](models/nemochonk-nano-95b.md) |
+| Qwen3.8-27B | UD-Q4_K_XL, llama.cpp Vulkan fork, MTP | 130,096 | 314 | 30 | 415 s | 22.9 GiB | [notes](docs/qwen3.8-27b.md#december-2026-check) |
 | Qwen3.8-27B | GSQ-RCO IQ3_S, llama.cpp Vulkan fork, MTP | 253,887 | 183 | 18 | not recorded | 21.7 GiB | [notes](docs/2026-09-gsq-iq3s-vs-q4.md#actual-long-input-on-gsq) |
 
 [Ornith 1.5 35B-A3B](models/ornith-1.5-35b-a3b.md) was tested up to 32k tokens.
@@ -39,12 +41,16 @@ the time to the first token.
 - A completed run means the server returned tokens. It says nothing about answer
   quality unless the page mentions a check.
 - Many 512-token generations ignored the end-of-text token. The tail can repeat,
-  and repeated text makes speculative decoding look faster. Muse continued a table of
-  hex constants, which is unusually easy to draft.
-- Strata-rdna3 processed the prompt twice. The first reasoning token came after 82 s
-  and visible text after 167 s. [Details](models/qwen3.8-flash-next.md).
-- The 27B row is from September, on an older CPU with 32 GB of RAM. Its prompt took
-  23 minutes to process.
+  and repeated text makes speculative decoding look faster. Muse wrote 76 tok/s when
+  it continued a table of hex constants and 37 tok/s when it answered a question
+  about code of similar length, on a newer build and with a longer answer.
+- The Qwen4 answer on Strata-rdna3 had only 76 tokens. Longer answers ranged from 193
+  to 345 tok/s, depending on the text. [Details](models/qwen4-35b-a3b.md#strata-rdna3).
+- With a reasoning budget, both Strata engines process a Flash-Next prompt twice, so
+  visible text comes much later. [Details](models/qwen3.8-flash-next.md).
+- The 254k row for the 27B model is from September, on an older CPU with 32 GB of
+  RAM. Its prompt took 23 minutes to process. The 130k row is from December and is
+  not in the chart, because its prompt is shorter.
 - The table is a selection, not every run. The rules are in
   [benchmarks/README.md](benchmarks/README.md).
 

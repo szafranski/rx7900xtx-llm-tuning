@@ -44,6 +44,7 @@ power-cap-sweep.jsonl,Power cap 303 / 288 / 272 W under decode load,"0 mV, unres
 profile-combinations.jsonl,"Cap, clock and offset combinations",varied,bench-profile-combinations.sh,2,2076,8d2c0fb65cdb95b5fcd15f1c05374fcbe905702ea408f819e8c681e2ef7c102c
 profile-final.jsonl,Confirmation run of the chosen profile,"272 W, -75 mV, 2200 MHz",bench-profile-final.sh,4,4097,f1b40e6f158ea4469060d8c24e18e44ea1c0111b38af412e35d058fd234f9302
 projector-q8-vs-bf16.jsonl,Three image tasks against Q8_0 and BF16 projectors,"272 W, -75 mV, 2200 MHz",bench-projector.sh,9,7169,b9eeb9894a61baf57e39f3516ed927eb88efae6a543eaafaa35c1296eab79005
+prompt-cache-ram-2026-12.jsonl,"December prompt cache in RAM, on and off, with a busy second slot","272 W, -75 mV, 2200 MHz; ctx147456, parallel2, Q4",not published,66,25554,a46a3eea9530b3f8159510261aed2189311388474ba5e20256e91c6c25b7d20f
 quality-keyed-hard.jsonl,Harder keyed variant of the same corpus,"272 W, -75 mV, 2200 MHz",bench-quality.sh,60,77430,517c7a3cc4f0a64f1b7bd83c2894143b2b17d886d7387fd1edaebf65f8a5d45a
 quality-keyed.jsonl,22 keyed retrieval tasks over a 50K corpus,"272 W, -75 mV, 2200 MHz",bench-quality.sh,72,75363,68584fc4886051010b7f135726bec95dbc51a22826eb68fa54de360f6d34cbb6
 quality-keys-hard.json,Answer keys for the harder keyed tasks,n/a,gen_quality_corpus_hard.py,10,1779,6121fadd375be07a31c58eecb81f8149500b37b458e85cbf7f86715a876fabc4
