@@ -27,8 +27,9 @@ The n-gram table comes from [unsloth](https://huggingface.co/unsloth/Qwen4-35B-A
 Tested on 28 December. It gave the highest PP and TG we have recorded for this model
 at 240k, but the engines ran with different draft settings and the answer was short.
 [Strata-rdna3](https://github.com/nicejunjie/Strata-rdna3) v2.0.1 (`40aeb2f`), GSQ-RCO
-IQ3_S, DFlash2, 262,144 context, int8 KV, image encoder on the CPU. All experts were in
-VRAM.
+IQ3_S, DFlash2, 262,144 context, int8 KV. The image encoder ran on the CPU in the runs
+below, up to the [image reader comparison](#image-reader-on-the-cpu-or-the-gpu). All
+experts were in VRAM.
 
 | Prompt | Output | PP | TG | TTFT s | Peak VRAM MiB | Run |
 |---:|---:|---:|---:|---:|---:|---|
@@ -46,6 +47,29 @@ VRAM.
 - 25 of 25 tool-call tasks passed. In a blind check of Polish answers, Strata
   without the draft made as many language errors as Avalon (8.7 and 9.2 per 10,000
   characters).
+
+### Image reader on the CPU or the GPU
+
+Same day, same engine arguments, 262,144 context. Only the image reader differs. One run
+per variant, so treat the numbers as single observations. Our first build had only the
+CPU reader; the GPU (HIP) reader for gfx1100 had to be built separately.
+
+| | CPU reader | GPU reader |
+|---|---:|---:|
+| Median TTFT, six small images, s | 4.59 | 0.40 |
+| TTFT, large 4K screenshot (4,148 prompt tokens), s | 94.61 | 5.04 |
+| VRAM used when ready, MiB | 19689 | 21735 |
+| Lowest free VRAM during the run, MiB | 4724 | 2678 |
+| Code answer, TG | 334.3 | 334.5 |
+| 240,048-token text prompt, PP / TG | 5575 / 233.0 | 5608 / 233.2 |
+| Run | `d78d61d0b9d5` | `9925a7ecae5d` |
+
+- The GPU reader costs about 2 GiB of VRAM. Text speed was similar in these two runs.
+- Both variants misread the same one of 8 images. That single image is why both runs
+  have `task_check=fail` in [runs.csv](../benchmarks/runs.csv); the speeds are valid.
+- Both rows in runs.csv have identical server arguments because the reader is set in the
+  engine config. The `note` column says which is which.
+- Not tested: photos, several images in one question, two requests at once.
 
 ## Vulkan or ROCm
 

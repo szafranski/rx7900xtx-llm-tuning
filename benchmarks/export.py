@@ -34,6 +34,7 @@ BUILDS = (("b13028 c8abb2d84", "b13028 (c8abb2d84)"), ("b12995 e86f02bcd", "b129
           ("bd30fae5f", "bd30fae5f, ROCm 10.2"),
           ("q4-lite 0.1.75.1", "0.2.28, q4-lite 0.1.75.1"),
           ("obraz 0.2.2", "strata-inkling 0.1.70"),
+          ("v2.0.1 40aeb2f", "v2.0.1 (40aeb2f), local patches"),
           ("0.2.22 / Qwen 0.1.69", "0.2.22, Qwen 0.1.69"),
           ("0.2.28 / Qwen 0.1.73", "0.2.28, Qwen 0.1.73"))
 WEIGHTS = (("ISTA GSQ-RCO IQ3_S", "GSQ-RCO IQ3_S"), ("GSQ-RCO IQ3_S", "GSQ-RCO IQ3_S"),
@@ -48,14 +49,15 @@ SKIP_SERIES |= {f"2026-12-28-qwen27-{name}" for name in (
     "rocm-odbior-koncowy")}
 # Runs up to here were compared with runs.csv by hand. Move the date after each review.
 # Left out on purpose: 7d3482f1171b and 3850285b5e1c, same-day 240k repeats of published Qwen4 rows.
-REVIEWED_UNTIL = "2026-12-28T15:20"
+REVIEWED_UNTIL = "2026-12-28T22:30"
 DROP_ARGS = {"--host", "--port", "--alias", "--verbosity", "-lv", "--timeout", "--sleep-idle-seconds"}
 ALLOWED_ARGS = set("""
     --batch-size --cache-prompt --cache-ram --cache-reuse --cache-type-k --cache-type-k-draft
-    --cache-type-v --cache-type-v-draft --chat-template-kwargs --ctx-size --draft --expert-cache
+    --cache-type-v --cache-type-v-draft --chat-template-kwargs --ctx-size --draft --draft-conf
+    --draft-fallback --draft-model --draft-tap --expert-cache
     --expert-profile --fit --flash-attn --gpu-layers --gpu-layers-draft --jinja --kv --kv-offload
     --kv-resident --kv-unified --max-context --metrics --min-p --mmproj --model --moe-cache-cpu-share
-    --moe-cache-mib --mtp --n-cpu-moe --native --native-dense-gguf --no-context-shift --no-webui
+    --moe-cache-mib --mtp --mtp-draft-vocab --n-cpu-moe --native --native-dense-gguf --no-context-shift --no-webui
     --pack --parallel --ple --ple-gguf --ple-io --predict --prefill --presence-penalty
     --prompt-cache-spread --reasoning --reasoning-budget --reasoning-effort --reasoning-format
     --repeat-penalty --serve --spec --spec-draft-model --spec-draft-n-max --spec-draft-n-min
@@ -68,6 +70,8 @@ NOTES = {
     "3ad614e2b601": "Separate 128k request in this start was refused by the model; this 32k row is valid",
     "8d55224b7861": "Separate 128k request in this start was refused by the model; this 32k row is valid",
     "0383db049932": "Client failed after the measurement, answer not checked",
+    "d78d61d0b9d5": "Image reader on the CPU; text request; task_check fails on one misread image out of 8",
+    "9925a7ecae5d": "Image reader on the GPU; text request; task_check fails on one misread image out of 8",
 }
 
 
@@ -102,7 +106,7 @@ def after(args, *names):
 def draft(args):
     kind = after(args, "--spec-type")
     if after(args, "--draft") == "dflash2":
-        return "DFlash2"
+        return f"DFlash2, max {after(args, '--spec')}" if "--spec" in args else "DFlash2"
     if "--mtp" in args:
         return f"MTP, max {after(args, '--spec')}"
     if kind in ("", "none"):
@@ -136,7 +140,8 @@ def row(run):
         "model": MODELS.get(run["model"]) or label(run["model"], ()),
         "weights": label(run["quant"], WEIGHTS), "engine": label(run["engine"], ENGINES, anchored=True),
         "build": label(run["build"], BUILDS), "ctx": run["ctx"],
-        "kv": f"{run['kv']['k']}/{run['kv']['v']}", "draft": draft(args),
+        # Strata's --kv int8 is logged as q8_0; publish the engine's own name.
+        "kv": "int8/int8" if after(args, "--kv") == "int8" else f"{run['kv']['k']}/{run['kv']['v']}", "draft": draft(args),
         "batch": after(args, "-b", "--batch-size"), "ubatch": after(args, "-ub", "--ubatch-size"),
         "image": (image[1] or "96x96") if image else "",
         "prompt_tokens": round(m["prompt_tokens"]), "completion_tokens": round(m["completion_tokens"]),
