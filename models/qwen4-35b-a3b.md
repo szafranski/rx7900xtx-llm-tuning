@@ -69,7 +69,9 @@ CPU reader; the GPU (HIP) reader for gfx1100 had to be built separately.
   have `task_check=fail` in [runs.csv](../benchmarks/runs.csv); the speeds are valid.
 - Both rows in runs.csv have identical server arguments because the reader is set in the
   engine config. The `note` column says which is which.
-- Not tested: photos, several images in one question, two requests at once.
+- Later single checks with the GPU reader: two 4K screenshots in one question gave 8 of 8
+  values, two image requests sent together were both correct, and a photo was described
+  mostly right. Long sessions were not tested.
 
 ## Vulkan or ROCm
 
