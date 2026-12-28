@@ -41,9 +41,14 @@ WEIGHTS = (("ISTA GSQ-RCO IQ3_S", "GSQ-RCO IQ3_S"), ("GSQ-RCO IQ3_S", "GSQ-RCO I
            ("AD-Q4_K/IQ4_XS", "AD-Q4_K/IQ4_XS"))
 # These series store time to the visible answer and a PP averaged over two prefills.
 SKIP_SERIES = {"2026-12-11-strata-rdna3", "2026-12-12-strata-rdna3-vision", "2026-12-12-strata-pool-workers"}
+# Several requests per start, so the rows were copied by hand. Left out on purpose: short prompts, the draft
+# limit sweep, repeats, and the TurboQuant ROCm starts stopped by the VRAM guard (see docs/qwen3.8-27b.md).
+SKIP_SERIES |= {f"2026-12-28-qwen27-{name}" for name in (
+    "rocm-vs-vulkan", "rocm-obrazy", "turboquant-rocm", "rocm-obrazy-gpu", "q8q4-odbior", "q8q4-kontekst",
+    "rocm-odbior-koncowy")}
 # Runs up to here were compared with runs.csv by hand. Move the date after each review.
 # Left out on purpose: 7d3482f1171b and 3850285b5e1c, same-day 240k repeats of published Qwen4 rows.
-REVIEWED_UNTIL = "2026-12-28T12:00"
+REVIEWED_UNTIL = "2026-12-28T15:20"
 DROP_ARGS = {"--host", "--port", "--alias", "--verbosity", "-lv", "--timeout", "--sleep-idle-seconds"}
 ALLOWED_ARGS = set("""
     --batch-size --cache-prompt --cache-ram --cache-reuse --cache-type-k --cache-type-k-draft

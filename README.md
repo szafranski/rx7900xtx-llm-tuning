@@ -29,6 +29,7 @@ the time to the first token.
 | Muse Glimmer 1.5 30B | UD-Q4_K_XL, llama.cpp ROCm, DFlash2 | 243,683 | 587 | 37 | 415 s | 21.9 GiB | [page](models/muse-glimmer-1.5-30b.md) |
 | Inkling 2 Mini | GSQ-RCO IQ3_S, Strata HIP, DFlash2 | 226,978 | 757 | 25 | 300 s | 20.8 GiB | [page](models/inkling-2-mini.md) |
 | NemoChonk Nano 95B-A7B | Ultra, Strata HIP | 239,948 | 803 | 49 | 299 s | 22.9 GiB | [page](models/nemochonk-nano-95b.md) |
+| Qwen3.8-27B | UD-Q4_K_XL, llama.cpp ROCm, MTP, no projector | 130,096 | 530 | 34 | 246 s | 23.4 GiB | [notes](docs/qwen3.8-27b.md#december-2026-rocm-instead-of-the-vulkan-fork) |
 | Qwen3.8-27B | UD-Q4_K_XL, llama.cpp Vulkan fork, MTP | 130,096 | 314 | 30 | 415 s | 22.9 GiB | [notes](docs/qwen3.8-27b.md#december-2026-check) |
 | Qwen3.8-27B | GSQ-RCO IQ3_S, llama.cpp Vulkan fork, MTP | 253,887 | 183 | 18 | not recorded | 21.7 GiB | [notes](docs/2026-09-gsq-iq3s-vs-q4.md#actual-long-input-on-gsq) |
 
@@ -49,8 +50,8 @@ the time to the first token.
 - With a reasoning budget, both Strata engines process a Flash-Next prompt twice, so
   visible text comes much later. [Details](models/qwen3.8-flash-next.md).
 - The 254k row for the 27B model is from September, on an older CPU with 32 GB of
-  RAM. Its prompt took 23 minutes to process. The 130k row is from December and is
-  not in the chart, because its prompt is shorter.
+  RAM. Its prompt took 23 minutes to process. The 130k rows are from December and are
+  not in the chart, because their prompt is shorter.
 - The table is a selection, not every run. The rules are in
   [benchmarks/README.md](benchmarks/README.md).
 
@@ -67,6 +68,12 @@ the time to the first token.
 - **Vulkan generated faster than ROCm for Qwen4** in llama.cpp b13028: 1.55 to 1.95
   times as fast at 32k and 128k with IQ4_XS, and 2.26 times at 241k with IQ3_S and
   an image. [Same-build comparison](models/qwen4-35b-a3b.md#vulkan-or-rocm).
+- **ROCm processed long Qwen3.8-27B prompts faster than our Vulkan fork**, by 69% at 130k
+  tokens, in setups that also differ in cache type and slots.
+  [Numbers and settings](docs/qwen3.8-27b.md#december-2026-rocm-instead-of-the-vulkan-fork).
+- **`no FlashAttention vector kernel compiled for K/V types q8_0-q4_0`.** Add the pair to
+  [`GGML_CUDA_FA_QUANTS`](docs/qwen3.8-27b.md#building-the-q8_0q4_0-attention-kernels),
+  also for HIP builds.
 - **A smaller MTP draft ubatch saved 1.8 GiB of VRAM** at 256k context.
   [Numbers](models/qwen4-35b-a3b.md#mtp-settings-at-256k).
 - **MTP made Ornith slower on a Vulkan fork and faster on ROCm.**

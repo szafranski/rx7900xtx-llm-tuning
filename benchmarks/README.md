@@ -30,7 +30,8 @@ A run from the log is published when it completed, has a prompt length, PP, TG a
 TTFT, and the TTFT matches prompt length divided by PP within 10%. The last rule
 removes rows that mix values from different requests. Three Strata series that
 stored a different TTFT, and runs whose log entry does not list the server
-arguments, are left out of the automatic export. Their values are added by hand.
+arguments, are left out of the automatic export. So are the ROCm tests of Qwen3.8-27B from
+28 December, which sent several requests per start. Their values are added by hand.
 
 Failed starts and stopped runs have no speeds, so they are on the
 [model pages](../models/) instead.

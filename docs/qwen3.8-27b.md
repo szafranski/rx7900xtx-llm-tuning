@@ -1,6 +1,6 @@
 # Tuning Qwen3.8-27B on a Radeon RX 7900 XTX
 
-> August and September 2026, on the earlier Ryzen 5 5600 / 32 GB host, plus one [December check](#december-2026-check). Other models are in the [main README](../README.md).
+> August and September 2026, on the earlier Ryzen 5 5600 / 32 GB host, plus [December checks](#december-2026-check) on Vulkan and [ROCm](#december-2026-rocm-instead-of-the-vulkan-fork). Other models are in the [main README](../README.md).
 
 A measurement log from tuning a single 24 GB RDNA3 card for local LLM
 inference: power cap, undervolt, clock limit, speculative decoding, KV cache
@@ -77,7 +77,89 @@ Peak VRAM for the whole server run was 23,429 MiB, with about 1.1 GiB free. Both
 answers were cut at the token limit, the first one while still reasoning, and were
 not graded.
 
+## December 2026: ROCm instead of the Vulkan fork
+
+Also measured on 28 December 2026, with upstream llama.cpp b13584 (`30b3543c9`) built for
+HIP and gfx1100 on ROCm 7.14.1. Same weights, batch 4096, `draft-mtp,ngram-map-k` with a
+maximum of 3, and nothing cached. The run IDs are in
+[runs.csv](../benchmarks/runs.csv), and every row is a single request.
+
+| Setup | Prompt | PP | TG | TTFT s | Run |
+|---|---:|---:|---:|---:|---|
+| Vulkan fork, `q8_0`/`turbo4`, 147,456 context, 2 slots, projector | 26,004 | 592.3 | 48.4 | 43.93 | `9aa04c2c6ccb#26k` |
+| ROCm, `q8_0`/`q8_0`, 131,584 context, 1 slot, no projector | 26,004 | 804.6 | 56.2 | 32.34 | `ab42c23de4d4#26k` |
+| ROCm, `q8_0`/`q4_0`, 131,072 context, 1 slot, projector | 26,004 | 809.2 | 51.6 | 32.16 | `6294bb54fa5d#26k` |
+| ROCm, `q8_0`/`q4_0`, 147,456 context, 1 slot, projector, ubatch 512 | 26,004 | 804.9 | 47.1 | 32.32 | `4cd6a3046f20#26k` |
+| Vulkan fork, as above | 130,096 | 313.6 | 30.3 | 414.98 | `9aa04c2c6ccb#130k` |
+| ROCm, `q8_0`/`q8_0`, as above | 130,096 | 529.8 | 34.3 | 245.61 | `ab42c23de4d4#130k` |
+| ROCm, `q8_0`/`q4_0`, 131,072 context, as above | 119,519 | 552.7 | 30.7 | 216.28 | `6294bb54fa5d#120k` |
+| ROCm, `q8_0`/`q4_0`, 147,456 context, as above | 139,890 | 536.7 | 27.6 | 260.69 | `4cd6a3046f20#140k` |
+
+On the same prompts, ROCm processed 26,004 tokens 36% faster and 130,096 tokens 69%
+faster. This compares two complete setups, not only the backends: the cache type for
+values, context, slots and projector differ. Generation differed by 16% and 13% in the
+`q8_0`/`q8_0` run, but the later ROCm runs were close to the Vulkan numbers. The answers
+and draft acceptance differ in each run, so we do not claim a generation speedup.
+
+In short tests with a draft maximum of 2, 3, 4 and 5, no value was best on both backends.
+We kept 3.
+
+### Building the q8_0/q4_0 attention kernels
+
+`q8_0` keys with `q4_0` values take less VRAM than `q8_0` for both. The main and draft
+caches took 3,536 MiB at a 131,072 context, against 4,642 MiB with `q8_0`/`q8_0` at
+131,584. That made room for the projector on the GPU. A default b13584 build has no vector
+attention kernel for this pair. The source converts both to f16 in that case and its own
+warning calls this slow. Add the pair at build time:
+
+```
+-DGGML_CUDA_FA_QUANTS="q4_0-q4_0;q8_0-q8_0;f16-f16;bf16-bf16;f8_e4m3-f8_e4m3;q8_0-q4_0"
+```
+
+The option also applies to HIP builds, despite its name. The list is the default one plus
+`q8_0-q4_0`. Prompt speed matched `q8_0`/`q8_0`. We did not time the default build with
+this pair, so the gain from the extra kernel is unknown. We also did not run
+`test-backend-ops` for it.
+
+The model returned three of three markers from the 119,519, 130,995 and 139,890-token
+prompts. That is a retrieval check, not proof that `q4_0` values leave quality unchanged.
+
+### VRAM
+
+These numbers are for one slot and the projector on the GPU.
+
+| Context | ubatch | Lowest free VRAM | Desktop |
+|---:|---:|---:|---|
+| 131,072 | 1024 | 977 MiB | display off |
+| 139,264 | 512 | 610 MiB | display on |
+| 147,456 | 512 | 815 MiB | display off |
+
+With no model loaded, the desktop used about 450 MiB with the display on. We estimate that
+147,456 would leave about 495 MiB free with the display on, close to our 512 MiB reserve.
+We did not test that. We chose 139,264 for a larger margin and measured it with the
+display on.
+
+TurboQuant on ROCm did not fit within that reserve. The same fork, built for HIP with two
+slots, left 24 MiB free at a 147,456 context and 40 MiB at 131,072, so our guard stopped
+it. Its recurrent state buffer took 1,197 MiB, against 326 MiB in b13584 with two slots.
+With one slot and the experimental `--gdn-replay` flag the buffer shrank to 324 MiB, but
+the guard still stopped it when the 26k prompt started.
+
+### Images
+
+A 3840x2160 image took 36.26 s to the first token with the projector on the CPU
+(`5946155d8ba9#image-4k`) and 3.40 s on the GPU (`0a37fd59fd90#image-4k`). Encoding alone
+took 33.5 s and 0.53 s. The CPU run had a 131,584 context, one slot and a draft maximum of
+4. The GPU run had 98,304, two slots and a maximum of 3.
+
+The two builds resize large images differently. One 3840x2160 test image became 2,074
+tokens in b13584 and 4,080 in the fork. ROCm read 9 of 10 five-digit numbers in small print
+and swapped two digits in the tenth (`7541276c1873#small-print`). The fork read all 10
+(`d64bee209aa3#small-print`). One image cannot show whether the token count caused it.
+
 ## Configuration we settled on
+
+This is the August and September setup on the Vulkan fork.
 
 GPU, applied at boot by `scripts/amdgpu-profile.sh` with read-back verification
 and rollback:
