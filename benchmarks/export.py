@@ -49,7 +49,10 @@ SKIP_SERIES |= {f"2026-12-28-qwen27-{name}" for name in (
     "rocm-odbior-koncowy")}
 # Runs up to here were compared with runs.csv by hand. Move the date after each review.
 # Left out on purpose: 7d3482f1171b and 3850285b5e1c, same-day 240k repeats of published Qwen4 rows.
-REVIEWED_UNTIL = "2026-12-28T22:30"
+# Nemo: two 240k report rows below the same context limit. Short checks are on the model page.
+# Flash-Next: none of 56 requests triggered the parser edge case.
+SKIP_SERIES |= {"2026-12-31-nemo-vision-0248", "2026-12-31-flash-next-parser"}
+REVIEWED_UNTIL = "2026-12-31T22:30"
 DROP_ARGS = {"--host", "--port", "--alias", "--verbosity", "-lv", "--timeout", "--sleep-idle-seconds"}
 ALLOWED_ARGS = set("""
     --batch-size --cache-prompt --cache-ram --cache-reuse --cache-type-k --cache-type-k-draft

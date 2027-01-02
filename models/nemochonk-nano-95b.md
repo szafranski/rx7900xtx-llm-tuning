@@ -1,6 +1,6 @@
 # NemoChonk Nano 95B-A7B on an RX 7900 XTX
 
-Tested from 20 to 22 December 2026 with the Ultra pack on
+Tested from 20 to 31 December 2026 with the Ultra pack on
 [Strata](https://github.com/Niko1221/Strata) HIP. The Ultra and Vision files are in
 [strata-engine/NemoChonk-Nano-95B-A7B-Preview-Strata](https://huggingface.co/strata-engine/NemoChonk-Nano-95B-A7B-Preview-Strata).
 
@@ -24,6 +24,32 @@ The 245k request was a needle test and the answer was correct. Its TG comes from
 this does not isolate the version. With an 8,192 context the model generated about
 62 tok/s on short prompts.
 
+## 31 December 2026: faster prefill, slower switch to a new chat
+
+With Control and NemoChonk 0.1.100 from Strata 0.2.48, the same 239,948-token
+prompt took 125 s to reach the first token, down from 299 s on 0.1.88.
+Both new runs had the GPU image encoder loaded. The old run used text only.
+The VRAM reserve, KV allocation, RAM budget and CPU threading also changed.
+We measured each configuration once. All 300 output tokens went into reasoning,
+so we had no visible summary to grade.
+
+| Reserve (MiB) | PP | TG | TTFT s | Min free VRAM (MiB) | First token in next chat (s) | Run |
+|---:|---:|---:|---:|---:|---:|---|
+| 1536 | 1894.9 | 60.5 | 127.21 | 649 | 16.4 | `d3eca8483a3b#240k` |
+| 2048 | 1921.7 | 60.0 | 125.44 | 1105 | 14.7 | `c15a0e51d3f7#240k` |
+
+We chose 2048 MiB to keep at least 1 GiB free. The desktop used 547 and
+601 MiB before the two runs, respectively. At 1024 MiB our safety check
+stopped loading with 383 MiB free. No OOM occurred. Both runs read the codes
+in a 4K frame and a 1600x1600 image in the same long chat. At 2048 MiB the
+first tokens arrived after 5.4 and 6.0 s.
+
+Starting a new chat after 245k tokens took about 0.6 s on the old setup.
+At 2048 MiB the new engine spent 14.1 of the 14.7 s saving the conversation
+to RAM. We did not test resuming it or disabling the cache. Short text
+generation reached 76.8 tok/s versus 68.0 on the same day's text-only
+0.1.88 run (medians of three).
+
 ## Engine arguments
 
 ```
@@ -34,6 +60,8 @@ this does not isolate the version. With an 8,192 context the model generated abo
 The VRAM reserve is a separate Control setting, `vram_reserve_mib`.
 
 ## Image encoder on CPU or GPU
+
+These reserve limits apply to 0.1.88. On 0.1.100 we tested only the GPU encoder.
 
 | | CPU encoder | GPU encoder |
 |---|---:|---:|

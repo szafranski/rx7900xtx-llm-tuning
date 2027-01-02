@@ -172,7 +172,7 @@ OVERVIEW = [  # run id in benchmarks/runs.csv, model, engine; None is the 27B re
     ("66ba286235cd#256k", "Qwen3.8 Flash-Next", "Strata-rdna3, MTP"),
     ("c9fc5f06cd11", "Qwen3.8 Flash-Next", "Strata HIP, MTP"),
     ("1c026f001404#240k", "Muse Glimmer 1.5 30B", "llama.cpp ROCm, DFlash2"),
-    ("e97237ec1a18#240k", "NemoChonk Nano 95B-A7B", "Strata HIP"),
+    ("c15a0e51d3f7#240k", "NemoChonk Nano 95B-A7B", "Strata HIP"),
     ("04077602a7fd", "Inkling 2 Mini", "Strata HIP, DFlash2"),
     (None, "Qwen3.8-27B", "llama.cpp Vulkan fork, MTP"),
 ]

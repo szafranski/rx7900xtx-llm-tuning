@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 574" width="880" height="574" role="img" aria-labelledby="t d" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
-<title id="t">One RX 7900 XTX with about 250,000 tokens of input</title><desc id="d">Generation and prompt speed in tokens per second. Qwen4-35B-A3B, Strata-rdna3, DFlash2, 76 tokens out: 245 and 5,596; Qwen4-35B-A3B, llama.cpp Vulkan, MTP: 112 and 1,272; Qwen4-35B-A3B, Avalon ROCm, no draft: 100 and 4,294; Qwen3.8 Flash-Next, Strata-rdna3, MTP: 80 and 3,082; Qwen3.8 Flash-Next, Strata HIP, MTP: 70 and 2,025; Muse Glimmer 1.5 30B, llama.cpp ROCm, DFlash2: 37 and 587; NemoChonk Nano 95B-A7B, Strata HIP: 49 and 803; Inkling 2 Mini, Strata HIP, DFlash2: 25 and 757; Qwen3.8-27B, llama.cpp Vulkan fork, MTP: 18 and 183</desc>
+<title id="t">One RX 7900 XTX with about 250,000 tokens of input</title><desc id="d">Generation and prompt speed in tokens per second. Qwen4-35B-A3B, Strata-rdna3, DFlash2, 76 tokens out: 245 and 5,596; Qwen4-35B-A3B, llama.cpp Vulkan, MTP: 112 and 1,272; Qwen4-35B-A3B, Avalon ROCm, no draft: 100 and 4,294; Qwen3.8 Flash-Next, Strata-rdna3, MTP: 80 and 3,082; Qwen3.8 Flash-Next, Strata HIP, MTP: 70 and 2,025; Muse Glimmer 1.5 30B, llama.cpp ROCm, DFlash2: 37 and 587; NemoChonk Nano 95B-A7B, Strata HIP: 60 and 1,922; Inkling 2 Mini, Strata HIP, DFlash2: 25 and 757; Qwen3.8-27B, llama.cpp Vulkan fork, MTP: 18 and 183</desc>
 <rect width="880" height="574" rx="8" fill="#191919"/>
 <text x="24" y="38" font-size="21" font-weight="700" fill="#efefef">One RX 7900 XTX with about 250,000 tokens of input</text>
 <text x="24" y="60" font-size="13" fill="#9c9c9c">Tokens per second, higher is better. Prompts of 227k to 257k tokens.</text>
@@ -16,8 +16,8 @@
 <text x="326.5" y="324.0" font-size="14" font-weight="600" fill="#efefef">70</text>
 <path d="M250 355.0h32.6q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-32.6z" fill="#338ced"/>
 <text x="294.6" y="370.0" font-size="14" font-weight="600" fill="#efefef">37</text>
-<path d="M250 401.0h44.4q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-44.4z" fill="#338ced"/>
-<text x="306.4" y="416.0" font-size="14" font-weight="600" fill="#efefef">49</text>
+<path d="M250 401.0h54.8q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-54.8z" fill="#338ced"/>
+<text x="316.8" y="416.0" font-size="14" font-weight="600" fill="#efefef">60</text>
 <path d="M250 447.0h20.2q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-20.2z" fill="#338ced"/>
 <text x="282.2" y="462.0" font-size="14" font-weight="600" fill="#efefef">25</text>
 <path d="M250 493.0h13.7q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-13.7z" fill="#338ced"/>
@@ -36,8 +36,8 @@
 <text x="654.8" y="324.0" font-size="14" font-weight="600" fill="#efefef">2,025</text>
 <path d="M560 355.0h21.2q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-21.2z" fill="#e76624"/>
 <text x="593.2" y="370.0" font-size="14" font-weight="600" fill="#efefef">587</text>
-<path d="M560 401.0h30.4q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-30.4z" fill="#e76624"/>
-<text x="602.4" y="416.0" font-size="14" font-weight="600" fill="#efefef">803</text>
+<path d="M560 401.0h78.4q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-78.4z" fill="#e76624"/>
+<text x="650.4" y="416.0" font-size="14" font-weight="600" fill="#efefef">1,922</text>
 <path d="M560 447.0h28.4q4.0 0 4.0 4.0v12.0q0 4.0 -4.0 4.0h-28.4z" fill="#e76624"/>
 <text x="600.4" y="462.0" font-size="14" font-weight="600" fill="#efefef">757</text>
 <path d="M560 493.0h3.9q3.9 0 3.9 3.9v12.1q0 3.9 -3.9 3.9h-3.9z" fill="#e76624"/>

@@ -28,7 +28,7 @@ the time to the first token.
 | Qwen3.8 Flash-Next | GSQ-RCO IQ3_S, Strata HIP, MTP | 256,688 | 2025 | 70 | 127 s | 21.7 GiB | [page](models/qwen3.8-flash-next.md) |
 | Muse Glimmer 1.5 30B | UD-Q4_K_XL, llama.cpp ROCm, DFlash2 | 243,683 | 587 | 37 | 415 s | 21.9 GiB | [page](models/muse-glimmer-1.5-30b.md) |
 | Inkling 2 Mini | GSQ-RCO IQ3_S, Strata HIP, DFlash2 | 226,978 | 757 | 25 | 300 s | 20.8 GiB | [page](models/inkling-2-mini.md) |
-| NemoChonk Nano 95B-A7B | Ultra, Strata HIP | 239,948 | 803 | 49 | 299 s | 22.9 GiB | [page](models/nemochonk-nano-95b.md) |
+| NemoChonk Nano 95B-A7B | Ultra, Strata HIP 0.1.100, lookup | 239,948 | 1922 | 60 | 125 s | 22.9 GiB | [page](models/nemochonk-nano-95b.md) |
 | Qwen3.8-27B | UD-Q4_K_XL, llama.cpp ROCm, MTP, no projector | 130,096 | 530 | 34 | 246 s | 23.4 GiB | [notes](docs/qwen3.8-27b.md#december-2026-rocm-instead-of-the-vulkan-fork) |
 | Qwen3.8-27B | UD-Q4_K_XL, llama.cpp Vulkan fork, MTP | 130,096 | 314 | 30 | 415 s | 22.9 GiB | [notes](docs/qwen3.8-27b.md#december-2026-check) |
 | Qwen3.8-27B | GSQ-RCO IQ3_S, llama.cpp Vulkan fork, MTP | 253,887 | 183 | 18 | not recorded | 21.7 GiB | [notes](docs/2026-09-gsq-iq3s-vs-q4.md#actual-long-input-on-gsq) |
